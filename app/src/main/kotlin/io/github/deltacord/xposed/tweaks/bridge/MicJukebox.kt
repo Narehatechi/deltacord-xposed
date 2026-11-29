@@ -131,6 +131,18 @@ val micJukebox by tweak {
         Jukebox.setMode(repeat, shuffle)
         Jukebox.state()
     }
+    // The fun stuff: speed, backwards, and sound effects on the music (and your voice if wanted).
+    registerNativeMethod("deltacord.jukebox.fx") { args ->
+        val argv = args.asDelegate()
+        val json by argv.string()
+        Jukebox.setFx(org.json.JSONObject(json))
+        Jukebox.state()
+    }
+    // Winds the song down like a record player losing power, then stops.
+    registerNativeMethod("deltacord.jukebox.brake") { _ ->
+        Jukebox.brake()
+        Jukebox.state()
+    }
     registerNativeMethod("deltacord.jukebox.stop") { _ ->
         Jukebox.stop()
         Jukebox.state()
@@ -210,6 +222,32 @@ private object Jukebox {
     @Volatile var repeat = "off"
     @Volatile var shuffle = false
 
+    /** Record-stop: 1 normally, winding down to 0. */
+    @Volatile var brakeLevel = 1f
+    @Volatile private var braking = false
+
+    fun brake() {
+        if (track == null || paused) return
+        braking = true
+    }
+
+    @Synchronized
+    fun setFx(o: org.json.JSONObject) {
+        val wasReverse = Fx.reverse
+        Fx.speed = o.optDouble("speed", 1.0).coerceIn(0.25, 3.0)
+        Fx.reverse = o.optBoolean("reverse", false)
+        Fx.echo = o.optBoolean("echo", false)
+        Fx.crush = o.optBoolean("crush", false)
+        Fx.robot = o.optBoolean("robot", false)
+        Fx.radio = o.optBoolean("radio", false)
+        Fx.underwater = o.optBoolean("underwater", false)
+        Fx.bass = o.optBoolean("bass", false)
+        Fx.wobble = o.optBoolean("wobble", false)
+        Fx.voiceToo = o.optBoolean("voiceToo", false)
+        // Turning the song around starts it again the other way.
+        if (wasReverse != Fx.reverse && track != null && track?.done == false) startSong(0.0)
+    }
+
     /** How far the music is ducked under your voice right now (1 = not at all). */
     private var duckGain = 1f
     /** Samples left of a fade-out before stopping; -1 when not fading out. */
@@ -287,6 +325,8 @@ private object Jukebox {
         lastError = null
         paused = false
         fadeOutLeft = -1
+        braking = false
+        brakeLevel = 1f
         val path = queue.getOrNull(order.getOrNull(at) ?: -1) ?: run { track = null; return }
         track = Track(path, repeat == "one", startAt).also { it.start() }
     }
@@ -347,6 +387,26 @@ private object Jukebox {
 
     /** Plays a short sound on top of whatever's going (decoded once, then kept for a while). */
     fun effect(path: String) {
+        // Backwards sound effects too, when that's on.
+        if (Fx.reverse) {
+            val key = "$path#reversed"
+            val cachedReversed = synchronized(decoded) { decoded[key] }
+            if (cachedReversed != null) {
+                if (effects.size < 8) effects.add(Playing(cachedReversed))
+                return
+            }
+            Thread({
+                try {
+                    val forward = synchronized(decoded) { decoded[path] } ?: decodeWhole(path, maxSeconds = 20)
+                    val reversed = forward.reversedArray()
+                    synchronized(decoded) { decoded[key] = reversed }
+                    if (effects.size < 8) effects.add(Playing(reversed))
+                } catch (e: Throwable) {
+                    lastError = e.message ?: "Couldn't play that sound"
+                }
+            }, "DeltacordJukeboxEffect").apply { isDaemon = true }.start()
+            return
+        }
         val cached = synchronized(decoded) { decoded[path] }
         if (cached != null) {
             if (effects.size < 8) effects.add(Playing(cached))
@@ -369,7 +429,7 @@ private object Jukebox {
     /** Adds the effects that are playing into [out], moving them on; drops the ones that finished. */
     private fun mixEffects(out: FloatArray, frames: Int, rate: Int): Boolean {
         if (effects.isEmpty()) return false
-        val step = RATE.toDouble() / rate
+        val step = RATE.toDouble() / rate * Fx.speed
         val v = effectsVolume
         for (e in effects) {
             val s = e.samples
@@ -443,6 +503,40 @@ private object Jukebox {
         // About 2 when the music keeps time with the mic (it was about 4 when it ran double speed).
         out["songSecondsPer2sRecorded"] = state()["position"]
         step("stop") { stopNow(); stopEffects() }
+
+        // The fun stuff: backwards at double speed, with effects on the music and the voice.
+        var funPeak = 0
+        var funReads = 0
+        step("fun") {
+            setFx(org.json.JSONObject("""{"reverse":true,"speed":2,"echo":true,"robot":true,"crush":true,"bass":true,"radio":true,"underwater":true,"wobble":true,"voiceToo":true}"""))
+            play(wav.path, loop = true)
+            val wait = SystemClock.elapsedRealtime() + 3_000
+            while (track?.ready != true && SystemClock.elapsedRealtime() < wait) Thread.sleep(50)
+            if (track?.ready != true) throw Error("backwards song never got ready")
+            val size = max(AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT), 3840)
+            @Suppress("MissingPermission")
+            val r = AudioRecord(android.media.MediaRecorder.AudioSource.VOICE_COMMUNICATION, RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, size * 2)
+            try {
+                r.startRecording()
+                val buffer = ShortArray(480)
+                val end = SystemClock.elapsedRealtime() + 1_000
+                while (SystemClock.elapsedRealtime() < end) {
+                    val got = r.read(buffer, 0, buffer.size)
+                    if (got <= 0) continue
+                    funReads++
+                    for (i in 0 until got) funPeak = max(funPeak, kotlin.math.abs(buffer[i].toInt()))
+                }
+            } finally {
+                runCatching { r.stop() }
+                runCatching { r.release() }
+            }
+        }
+        out["funState"] = state()
+        step("brake") { brake(); Thread.sleep(1_800) }
+        out["afterBrake"] = state()
+        step("fun off") { stopNow(); setFx(org.json.JSONObject("{}")) }
+        out["funReads"] = funReads
+        out["funPeak"] = funPeak
         out["steps"] = steps
         out["reads"] = reads
         // Above a quiet mic's level means the tone was mixed in.
@@ -483,6 +577,11 @@ private object Jukebox {
             "ducking" to (duckGain < 0.9f),
             "fade" to fade,
             "hearVolume" to hearVolume.toDouble(),
+            "reverse" to (t?.reverse ?: Fx.reverse),
+            // Getting a song ready to play backwards (it has to be read all the way through first).
+            "preparing" to (t != null && t.reverse && !t.ready && t.error == null),
+            "speed" to Fx.speed,
+            "voiceFx" to (Fx.voiceToo && Fx.any()),
         )
     }
 
@@ -508,7 +607,8 @@ private object Jukebox {
             }, "DeltacordJukeboxNext").apply { isDaemon = true }.start()
         }
         val music = t != null && !paused && !(t.done && t.available() == 0)
-        if (!music && effects.isEmpty()) return
+        val voiceFx = Fx.voiceToo && Fx.any()
+        if (!music && effects.isEmpty() && !voiceFx) return
 
         // How many samples per channel this read holds.
         val frames = when (buffer) {
@@ -533,7 +633,15 @@ private object Jukebox {
                 // Down quickly, back up slowly.
                 duckGain += (target - duckGain) * (if (target < duckGain) 0.35f else 0.04f)
             } else duckGain = 1f
-            val mv = volume * duckGain
+            // Record stop: slows to a halt (the song's own take() slows by brakeLevel), then stops.
+            if (braking) {
+                brakeLevel = max(0f, brakeLevel - frames.toFloat() / (rate * 1.4f))
+                if (brakeLevel <= 0f) {
+                    braking = false
+                    Thread({ stopNow(); brakeLevel = 1f }, "DeltacordJukeboxStop").apply { isDaemon = true }.start()
+                }
+            }
+            val mv = volume * duckGain * (if (brakeLevel < 1f) kotlin.math.sqrt(brakeLevel) else 1f)
             val step = RATE.toFloat() / rate
             for (f in 0 until frames) {
                 var g = mv
@@ -554,37 +662,18 @@ private object Jukebox {
         } else java.util.Arrays.fill(mixBuffer, 0, frames, 0f)
         mixEffects(mixBuffer, frames, rate)
 
-        val v = 1f
-        val keep = voice
-        when (buffer) {
-            is ByteBuffer -> {
-                val b = buffer.duplicate().order(ByteOrder.nativeOrder())
-                if (format == AudioFormat.ENCODING_PCM_FLOAT) {
-                    for (f in 0 until frames) for (c in 0 until channels) {
-                        val i = (f * channels + c) * 4
-                        b.putFloat(i, (b.getFloat(i) * keep + mixBuffer[f] * v).coerceIn(-1f, 1f))
-                    }
-                } else {
-                    for (f in 0 until frames) for (c in 0 until channels) {
-                        val i = (f * channels + c) * 2
-                        b.putShort(i, clamp16(b.getShort(i) * keep + mixBuffer[f] * v * 32767f))
-                    }
-                }
-            }
-            is ByteArray -> for (f in 0 until frames) for (c in 0 until channels) {
-                val i = (f * channels + c) * 2
-                val s = ((buffer[i].toInt() and 0xFF) or (buffer[i + 1].toInt() shl 8)).toShort()
-                val out = clamp16(s * keep + mixBuffer[f] * v * 32767f)
-                buffer[i] = (out.toInt() and 0xFF).toByte()
-                buffer[i + 1] = (out.toInt() shr 8).toByte()
-            }
-            is ShortArray -> for (f in 0 until frames) for (c in 0 until channels) {
-                val i = f * channels + c
-                buffer[i] = clamp16(buffer[i] * keep + mixBuffer[f] * v * 32767f)
-            }
-            is FloatArray -> for (f in 0 until frames) for (c in 0 until channels) {
-                val i = f * channels + c
-                buffer[i] = (buffer[i] * keep + mixBuffer[f] * v).coerceIn(-1f, 1f)
+        // Your voice: as set while something plays, as it is when only the voice changer is on.
+        val keep = if (music || effects.isNotEmpty()) voice else 1f
+        val fxOn = Fx.any()
+        // Effects on the music only, unless they're on your voice too.
+        if (fxOn && !voiceFx) for (f in 0 until frames) mixBuffer[f] = Fx.process(mixBuffer[f], rate)
+        val io = Samples(buffer, format, channels)
+        for (f in 0 until frames) {
+            if (voiceFx) {
+                val y = Fx.process(io.get(f, 0) * keep + mixBuffer[f], rate).coerceIn(-1f, 1f)
+                for (c in 0 until channels) io.set(f, c, y)
+            } else {
+                for (c in 0 until channels) io.set(f, c, (io.get(f, c) * keep + mixBuffer[f]).coerceIn(-1f, 1f))
             }
         }
 
@@ -766,6 +855,10 @@ private object Jukebox {
      * mic reads take from it; when it's full, decoding waits.
      */
     class Track(val path: String, val loop: Boolean, startAt: Double = 0.0) : Thread("DeltacordJukebox") {
+        /** Plays backwards: the whole song is read first (up to four minutes), then played end to start. */
+        val reverse = Fx.reverse
+        @Volatile private var all: ShortArray? = null
+        val ready get() = all != null
         /** Where (in 48 kHz samples) it started, so the time shown is right after a jump. */
         val startSample = (startAt * RATE).toLong()
         /** Started from the top (fades in) rather than jumped into. */
@@ -796,11 +889,18 @@ private object Jukebox {
             interrupt()
         }
 
-        fun available() = synchronized(lock) { filled }
+        fun available(): Int {
+            if (reverse) {
+                val a = all ?: return if (done) 0 else 1
+                return max(0L, a.size.toLong() - played).toInt()
+            }
+            return synchronized(lock) { filled }
+        }
 
         /** Fills [out] with [frames] samples at [rate], silence where the song has nothing yet. */
         fun take(out: FloatArray, frames: Int, rate: Int) {
-            val step = RATE.toDouble() / rate
+            val step = RATE.toDouble() / rate * Fx.speed * brakeLevel
+            if (reverse) return takeBackwards(out, frames, step)
             synchronized(lock) {
                 for (f in 0 until frames) {
                     phase += step
@@ -816,6 +916,35 @@ private object Jukebox {
                     out[f] = last + (next - last) * phase.toFloat()
                 }
                 lock.notifyAll()
+            }
+        }
+
+        private fun takeBackwards(out: FloatArray, frames: Int, step: Double) {
+            val a = all
+            if (a == null || a.size < 2) {
+                java.util.Arrays.fill(out, 0, frames, 0f)
+                return
+            }
+            for (f in 0 until frames) {
+                phase += step
+                while (phase >= 1.0) {
+                    played++
+                    phase -= 1.0
+                }
+                var i = a.size - 1 - played.toInt()
+                if (i < 1) {
+                    if (loop) {
+                        played = 0
+                        i = a.size - 1
+                    } else {
+                        done = true
+                        java.util.Arrays.fill(out, f, frames, 0f)
+                        return
+                    }
+                }
+                val x = a[i] / 32768f
+                val y = a[i - 1] / 32768f
+                out[f] = x + (y - x) * phase.toFloat()
             }
         }
 
@@ -836,6 +965,24 @@ private object Jukebox {
 
         override fun run() {
             try {
+                if (reverse) {
+                    // The whole song (up to four minutes), kept as 16-bit to save memory.
+                    val limit = RATE * 240
+                    var buf = ShortArray(RATE * 10)
+                    var n = 0
+                    decode(path, loop = false, stop = { stopped || n >= limit }) { samples, count ->
+                        val take = min(count, limit - n)
+                        if (n + take > buf.size) buf = buf.copyOf(min(limit, max(buf.size * 2, n + take)))
+                        for (k in 0 until take) buf[n + k] = (samples[k] * 32767f).roundToInt().coerceIn(-32768, 32767).toShort()
+                        n += take
+                    }
+                    if (stopped) return
+                    durationSec = n.toDouble() / RATE
+                    all = buf.copyOf(n)
+                    // Played by take(); this thread just waits until it's over.
+                    while (!stopped && !done) Thread.sleep(100)
+                    return
+                }
                 decode(path, loop, stop = { stopped }, onDuration = { durationSec = it }, startAt = seekTo) { samples, count -> put(samples, count) }
             } catch (_: InterruptedException) {
             } catch (e: Throwable) {
@@ -849,5 +996,108 @@ private object Jukebox {
                 done = true
             }
         }
+    }
+}
+
+/** Reads and writes a mic buffer's samples as -1..1, whatever form Discord read them in. */
+private class Samples(val buffer: Any?, val format: Int, val channels: Int) {
+    private val bytes = (buffer as? ByteBuffer)?.duplicate()?.order(ByteOrder.nativeOrder())
+    private val floats = format == AudioFormat.ENCODING_PCM_FLOAT
+
+    fun get(frame: Int, channel: Int): Float {
+        val i = frame * channels + channel
+        return when (buffer) {
+            is ByteBuffer -> if (floats) bytes!!.getFloat(i * 4) else bytes!!.getShort(i * 2) / 32768f
+            is ShortArray -> buffer[i] / 32768f
+            is FloatArray -> buffer[i]
+            is ByteArray -> ((buffer[i * 2].toInt() and 0xFF) or (buffer[i * 2 + 1].toInt() shl 8)).toShort() / 32768f
+            else -> 0f
+        }
+    }
+
+    fun set(frame: Int, channel: Int, v: Float) {
+        val i = frame * channels + channel
+        val s = (v * 32767f).roundToInt().coerceIn(-32768, 32767)
+        when (buffer) {
+            is ByteBuffer -> if (floats) bytes!!.putFloat(i * 4, v) else bytes!!.putShort(i * 2, s.toShort())
+            is ShortArray -> buffer[i] = s.toShort()
+            is FloatArray -> buffer[i] = v
+            is ByteArray -> {
+                buffer[i * 2] = (s and 0xFF).toByte()
+                buffer[i * 2 + 1] = (s shr 8).toByte()
+            }
+        }
+    }
+}
+
+/**
+ * The Jukebox's fun effects. Speed and backwards change how songs are played; the rest change
+ * the sound, one sample at a time, on the music (or on the music and your voice).
+ */
+private object Fx {
+    @Volatile var speed = 1.0
+    @Volatile var reverse = false
+    @Volatile var echo = false
+    @Volatile var crush = false
+    @Volatile var robot = false
+    @Volatile var radio = false
+    @Volatile var underwater = false
+    @Volatile var bass = false
+    @Volatile var wobble = false
+    @Volatile var voiceToo = false
+
+    fun any() = echo || crush || robot || radio || underwater || bass || wobble
+
+    private val echoLine = FloatArray(48_000)
+    private var echoAt = 0
+    private var bassLow = 0f
+    private var radioLow = 0f
+    private var radioHigh = 0f
+    private var water1 = 0f
+    private var water2 = 0f
+    private var held = 0f
+    private var holdLeft = 0
+    private var t = 0.0
+
+    /** How much a one-pole low-pass moves towards the input at cutoff [hz]. */
+    private fun pole(hz: Float, rate: Int) = 1f - kotlin.math.exp(-2f * Math.PI.toFloat() * hz / rate)
+
+    fun process(input: Float, rate: Int): Float {
+        var x = input
+        t += 1.0 / rate
+        if (t > 1000) t -= 1000
+        if (bass) {
+            bassLow += (x - bassLow) * pole(160f, rate)
+            x += bassLow * 1.6f
+        }
+        if (radio) {
+            radioHigh += (x - radioHigh) * pole(320f, rate)
+            val band = x - radioHigh
+            radioLow += (band - radioLow) * pole(2800f, rate)
+            x = radioLow * 1.8f
+        }
+        if (underwater) {
+            water1 += (x - water1) * pole(420f, rate)
+            water2 += (water1 - water2) * pole(420f, rate)
+            x = water2 * 1.3f
+        }
+        if (crush) {
+            // 8-bit: an eighth of the samples, in 16 steps.
+            if (holdLeft-- <= 0) {
+                held = kotlin.math.round(x * 8f) / 8f
+                holdLeft = rate / 8000
+            }
+            x = held
+        }
+        if (robot) x *= kotlin.math.sin(2.0 * Math.PI * 70.0 * t).toFloat() * 1.5f
+        if (wobble) x *= 0.6f + 0.4f * kotlin.math.sin(2.0 * Math.PI * 5.5 * t).toFloat()
+        if (echo) {
+            val delay = rate * 28 / 100
+            val back = echoLine[(echoAt - delay + echoLine.size) % echoLine.size]
+            echoLine[echoAt] = x + back * 0.42f
+            echoAt = (echoAt + 1) % echoLine.size
+            x += back * 0.55f
+        }
+        return x
     }
 }
