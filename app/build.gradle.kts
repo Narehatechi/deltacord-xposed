@@ -15,8 +15,8 @@ android {
         applicationId = "io.github.deltacord.xposed"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 1951
-        versionName = "1.29.5"
+        versionCode = 1952
+        versionName = "1.30.0"
     }
 
     sourceSets {
