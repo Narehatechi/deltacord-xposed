@@ -35,6 +35,9 @@ import kotlin.math.roundToInt
  *
  * - `deltacord.jukebox.play(path, loop)` starts a file (replacing what's playing)
  * - `deltacord.jukebox.stop()`, `deltacord.jukebox.pause(paused)`
+ * - `deltacord.jukebox.queue(json, start, shuffle, repeat)`: plays a list of songs in turn
+ * - `deltacord.jukebox.next()`, `deltacord.jukebox.previous()`, `deltacord.jukebox.seek(seconds, relative)`
+ * - `deltacord.jukebox.mode(repeat, shuffle)`: repeat "off", "all" or "one"
  * - `deltacord.jukebox.set(volume, voice, hear)`: music loudness (0-2), your voice (0-1, 0 is
  *   "music only"), and whether you hear it yourself
  * - `deltacord.jukebox.state()`: what's playing, how far in, and whether Discord's mic is open
@@ -91,6 +94,43 @@ val micJukebox by tweak {
         Jukebox.play(path, loop)
         Jukebox.state()
     }
+    // A list of songs played one after another: paths as a JSON array, where to start, shuffle,
+    // and repeat ("off", "all" or "one").
+    registerNativeMethod("deltacord.jukebox.queue") { args ->
+        val argv = args.asDelegate()
+        val json by argv.string()
+        val start by argv.double(0.0)
+        val shuffle by argv.boolean(false)
+        val repeat by argv.string("off")
+        val list = org.json.JSONArray(json)
+        val paths = (0 until list.length()).map { list.getString(it).removePrefix("file://") }.filter { File(it).isFile }
+        if (paths.isEmpty()) throw Error("Those songs aren't there any more")
+        Jukebox.queue(paths, start.toInt(), shuffle, repeat)
+        Jukebox.state()
+    }
+    registerNativeMethod("deltacord.jukebox.next") { _ ->
+        Jukebox.next(byUser = true)
+        Jukebox.state()
+    }
+    registerNativeMethod("deltacord.jukebox.previous") { _ ->
+        Jukebox.previous()
+        Jukebox.state()
+    }
+    // Jumps to [seconds] into the song, or by [seconds] from where it is when relative.
+    registerNativeMethod("deltacord.jukebox.seek") { args ->
+        val argv = args.asDelegate()
+        val seconds by argv.double(0.0)
+        val relative by argv.boolean(false)
+        Jukebox.seek(seconds, relative)
+        Jukebox.state()
+    }
+    registerNativeMethod("deltacord.jukebox.mode") { args ->
+        val argv = args.asDelegate()
+        val repeat by argv.string("off")
+        val shuffle by argv.boolean(false)
+        Jukebox.setMode(repeat, shuffle)
+        Jukebox.state()
+    }
     registerNativeMethod("deltacord.jukebox.stop") { _ ->
         Jukebox.stop()
         Jukebox.state()
@@ -107,6 +147,12 @@ val micJukebox by tweak {
         val voice by argv.double(1.0)
         val hear by argv.boolean(true)
         val effects by argv.double(1.0)
+        val duck by argv.boolean(false)
+        val fade by argv.boolean(true)
+        val hearVolume by argv.double(0.6)
+        Jukebox.duck = duck
+        Jukebox.fade = fade
+        Jukebox.hearVolume = hearVolume.toFloat().coerceIn(0f, 1.5f)
         Jukebox.effectsVolume = effects.toFloat().coerceIn(0f, 2f)
         Jukebox.volume = volume.toFloat().coerceIn(0f, 2f)
         Jukebox.voice = voice.toFloat().coerceIn(0f, 1f)
@@ -135,7 +181,7 @@ val micJukebox by tweak {
         val file = File(raw.removePrefix("file://"))
         // Only files Deltacord imported into its own jukebox folder.
         if (file.parentFile?.name != "jukebox" || !file.path.contains("/pyoncord/")) throw Error("Not a jukebox file")
-        if (Jukebox.state()["path"] == file.path) Jukebox.stop()
+        if (Jukebox.state()["path"] == file.path) Jukebox.stopNow()
         file.delete()
     }
 }
@@ -149,6 +195,26 @@ private object Jukebox {
     @Volatile var hear = true
     @Volatile var paused = false
     @Volatile var effectsVolume = 1f
+    /** Lower the music while you talk. */
+    @Volatile var duck = false
+    /** Fade songs in when they start and out when stopped. */
+    @Volatile var fade = true
+    /** How loud you hear it yourself. */
+    @Volatile var hearVolume = 0.6f
+
+    // The list being played.
+    @Volatile private var queue: List<String> = emptyList()
+    /** Play order: indexes into [queue] (shuffled or not). */
+    @Volatile private var order: List<Int> = emptyList()
+    @Volatile private var at = 0
+    @Volatile var repeat = "off"
+    @Volatile var shuffle = false
+
+    /** How far the music is ducked under your voice right now (1 = not at all). */
+    private var duckGain = 1f
+    /** Samples left of a fade-out before stopping; -1 when not fading out. */
+    @Volatile private var fadeOutLeft = -1
+    private const val FADE_SAMPLES = RATE * 3 / 10
     /** Discord would have used native (OpenSL ES) mic input here, and was steered to AudioRecord. */
     @Volatile var lowLatencyAvoided = false
 
@@ -182,21 +248,102 @@ private object Jukebox {
         lastError = e.message ?: e.javaClass.simpleName
     }
 
+    /** Plays one song (a list of just that song). */
     @Synchronized
     fun play(path: String, loop: Boolean) {
-        track?.finish()
-        lastError = null
-        paused = false
-        track = Track(path, loop).also { it.start() }
+        queue(listOf(path), 0, false, if (loop) "one" else "off")
     }
 
     @Synchronized
+    fun queue(paths: List<String>, start: Int, shuffle: Boolean, repeat: String) {
+        queue = paths
+        this.repeat = repeat
+        this.shuffle = shuffle
+        val first = start.coerceIn(0, paths.size - 1)
+        order = makeOrder(paths.size, shuffle, first)
+        at = 0
+        startSong(0.0)
+    }
+
+    private fun makeOrder(size: Int, shuffle: Boolean, first: Int): List<Int> {
+        if (!shuffle) return (0 until size).let { all -> all.drop(first) + all.take(first) }
+        // The song you picked first, the rest mixed up.
+        return listOf(first) + (0 until size).filter { it != first }.shuffled()
+    }
+
+    @Synchronized
+    fun setMode(repeat: String, shuffle: Boolean) {
+        this.repeat = repeat
+        if (shuffle != this.shuffle && queue.isNotEmpty()) {
+            val current = order.getOrNull(at) ?: 0
+            order = makeOrder(queue.size, shuffle, current)
+            at = 0
+        }
+        this.shuffle = shuffle
+    }
+
+    private fun startSong(startAt: Double) {
+        track?.finish()
+        lastError = null
+        paused = false
+        fadeOutLeft = -1
+        val path = queue.getOrNull(order.getOrNull(at) ?: -1) ?: run { track = null; return }
+        track = Track(path, repeat == "one", startAt).also { it.start() }
+    }
+
+    /** The next song: after the last one, the first again with repeat all, otherwise stop. */
+    @Synchronized
+    fun next(byUser: Boolean) {
+        if (queue.isEmpty()) return
+        if (!byUser && repeat == "one") { startSong(0.0); return }
+        if (at + 1 < order.size) at++
+        else if (repeat == "all" || byUser) {
+            at = 0
+            if (shuffle) order = makeOrder(queue.size, true, order.random())
+        } else { stopNow(); return }
+        startSong(0.0)
+    }
+
+    /** Back to the start of the song, or (in its first few seconds) to the one before. */
+    @Synchronized
+    fun previous() {
+        if (queue.isEmpty()) return
+        val position = (track?.played ?: 0L).toDouble() / RATE
+        if (position < 3 && at > 0) at--
+        else if (position < 3 && repeat == "all") at = order.size - 1
+        startSong(0.0)
+    }
+
+    @Synchronized
+    fun seek(seconds: Double, relative: Boolean) {
+        val t = track ?: return
+        val now = t.played.toDouble() / RATE
+        val target = (if (relative) now + seconds else seconds).coerceAtLeast(0.0)
+        if (t.durationSec > 0 && target >= t.durationSec - 0.5) { next(byUser = true); return }
+        val wasPaused = paused
+        startSong(target)
+        paused = wasPaused
+    }
+
+    /** Stops, fading out first when that's on and something is playing. */
+    @Synchronized
     fun stop() {
+        if (fade && track?.done == false && !paused && micIsOpen()) fadeOutLeft = FADE_SAMPLES
+        else stopNow()
+    }
+
+    @Synchronized
+    fun stopNow() {
         track?.finish()
         track = null
+        queue = emptyList()
+        order = emptyList()
         paused = false
+        fadeOutLeft = -1
         monitor?.let { runCatching { it.pause(); it.flush() } }
     }
+
+    private fun micIsOpen() = lastRead != 0L && SystemClock.elapsedRealtime() - lastRead < 1000
 
     /** Plays a short sound on top of whatever's going (decoded once, then kept for a while). */
     fun effect(path: String) {
@@ -289,10 +436,13 @@ private object Jukebox {
         }
         runCatching { record?.stop() }
         runCatching { record?.release() }
+        step("seek") { seek(10.0, relative = false) }
+        step("next") { queue(listOf(wav.path, wav.path), 0, false, "off"); next(byUser = true) }
+        out["afterControls"] = state()
         out["afterReads"] = state()
         // About 2 when the music keeps time with the mic (it was about 4 when it ran double speed).
         out["songSecondsPer2sRecorded"] = state()["position"]
-        step("stop") { stop(); stopEffects() }
+        step("stop") { stopNow(); stopEffects() }
         out["steps"] = steps
         out["reads"] = reads
         // Above a quiet mic's level means the tone was mixed in.
@@ -324,6 +474,15 @@ private object Jukebox {
             "effectsPlaying" to effects.size,
             "lowLatencyAvoided" to lowLatencyAvoided,
             "effectsVolume" to effectsVolume.toDouble(),
+            "queueLength" to queue.size,
+            "queueIndex" to at,
+            "queuePosition" to (order.getOrNull(at) ?: -1),
+            "repeat" to repeat,
+            "shuffle" to shuffle,
+            "duck" to duck,
+            "ducking" to (duckGain < 0.9f),
+            "fade" to fade,
+            "hearVolume" to hearVolume.toDouble(),
         )
     }
 
@@ -337,6 +496,17 @@ private object Jukebox {
         micRate = rate; micChannels = channels; micFormat = format
 
         val t = track
+        // A song that's finished: on to the next (off this thread, so the mic never waits).
+        if (t != null && t.done && t.available() == 0 && fadeOutLeft < 0 && !advancing) {
+            advancing = true
+            Thread({
+                try {
+                    if (track === t) next(byUser = false)
+                } finally {
+                    advancing = false
+                }
+            }, "DeltacordJukeboxNext").apply { isDaemon = true }.start()
+        }
         val music = t != null && !paused && !(t.done && t.available() == 0)
         if (!music && effects.isEmpty()) return
 
@@ -356,8 +526,31 @@ private object Jukebox {
         if (mixBuffer.size < frames) mixBuffer = FloatArray(frames)
         if (music) {
             t!!.take(mixBuffer, frames, rate)
-            val mv = volume
-            for (f in 0 until frames) mixBuffer[f] *= mv
+            // Lower the music while you talk: how loud your voice is in this read.
+            if (duck) {
+                val loud = voiceLevel(buffer, frames, channels, format)
+                val target = if (loud > 0.04f) 0.3f else 1f
+                // Down quickly, back up slowly.
+                duckGain += (target - duckGain) * (if (target < duckGain) 0.35f else 0.04f)
+            } else duckGain = 1f
+            val mv = volume * duckGain
+            val step = RATE.toFloat() / rate
+            for (f in 0 until frames) {
+                var g = mv
+                // Fade in over the first moments of a song.
+                if (fade && t.startedFresh) {
+                    val into = (t.played - t.startSample).toFloat()
+                    if (into < FADE_SAMPLES) g *= (into / FADE_SAMPLES).coerceIn(0f, 1f)
+                }
+                // Fade out before stopping.
+                if (fadeOutLeft >= 0) g *= (fadeOutLeft.toFloat() / FADE_SAMPLES).coerceIn(0f, 1f)
+                mixBuffer[f] *= g
+                if (fadeOutLeft > 0) fadeOutLeft = max(0, fadeOutLeft - step.roundToInt())
+            }
+            if (fadeOutLeft == 0) {
+                fadeOutLeft = -1
+                Thread({ stopNow() }, "DeltacordJukeboxStop").apply { isDaemon = true }.start()
+            }
         } else java.util.Arrays.fill(mixBuffer, 0, frames, 0f)
         mixEffects(mixBuffer, frames, rate)
 
@@ -400,6 +593,31 @@ private object Jukebox {
 
     private fun clamp16(x: Float): Short = x.roundToInt().coerceIn(-32768, 32767).toShort()
 
+    @Volatile private var advancing = false
+
+    /** How loud the mic itself is in this read (0-1, roughly), before the music goes in. */
+    private fun voiceLevel(buffer: Any?, frames: Int, channels: Int, format: Int): Float {
+        var sum = 0.0
+        val n = min(frames, 480)
+        when (buffer) {
+            is ByteBuffer -> {
+                val b = buffer.duplicate().order(ByteOrder.nativeOrder())
+                for (f in 0 until n) {
+                    val v = if (format == AudioFormat.ENCODING_PCM_FLOAT) b.getFloat(f * channels * 4) else b.getShort(f * channels * 2) / 32768f
+                    sum += v * v
+                }
+            }
+            is ShortArray -> for (f in 0 until n) { val v = buffer[f * channels] / 32768f; sum += v * v }
+            is FloatArray -> for (f in 0 until n) { val v = buffer[f * channels]; sum += v * v }
+            is ByteArray -> for (f in 0 until n) {
+                val i = f * channels * 2
+                val v = ((buffer[i].toInt() and 0xFF) or (buffer[i + 1].toInt() shl 8)).toShort() / 32768f
+                sum += v * v
+            }
+        }
+        return if (n == 0) 0f else kotlin.math.sqrt(sum / n).toFloat()
+    }
+
     /** Lets you hear the music too, quietly, without ever holding up Discord's mic thread. */
     private fun hearIt(frames: Int, rate: Int) {
         try {
@@ -424,7 +642,7 @@ private object Jukebox {
             if (out.playState != AudioTrack.PLAYSTATE_PLAYING) out.play()
             if (monitorBuffer.size < frames) monitorBuffer = ShortArray(frames)
             // Quieter than what you send, so it doesn't drown out the call.
-            val quiet = 0.6f
+            val quiet = hearVolume
             for (f in 0 until frames) monitorBuffer[f] = clamp16(mixBuffer[f] * quiet * 32767f)
             out.write(monitorBuffer, 0, frames, AudioTrack.WRITE_NON_BLOCKING)
         } catch (e: Throwable) {
@@ -451,7 +669,7 @@ private object Jukebox {
      * Decodes [path] to 48 kHz mono, handing it over in pieces to [put], until the end (or, with
      * [loop], forever) or until [stop] says so. Returns the file's length in seconds.
      */
-    fun decode(path: String, loop: Boolean, stop: () -> Boolean, onDuration: (Double) -> Unit = {}, put: (FloatArray, Int) -> Unit) {
+    fun decode(path: String, loop: Boolean, stop: () -> Boolean, onDuration: (Double) -> Unit = {}, startAt: Double = 0.0, put: (FloatArray, Int) -> Unit) {
         var extractor: MediaExtractor? = null
         var codec: MediaCodec? = null
         try {
@@ -460,6 +678,7 @@ private object Jukebox {
                 extractor.getTrackFormat(it).getString(MediaFormat.KEY_MIME)?.startsWith("audio/") == true
             } ?: throw Error("That file has no sound in it")
             extractor.selectTrack(index)
+            if (startAt > 0) extractor.seekTo((startAt * 1_000_000).toLong(), MediaExtractor.SEEK_TO_PREVIOUS_SYNC)
             val format = extractor.getTrackFormat(index)
             if (format.containsKey(MediaFormat.KEY_DURATION)) onDuration(format.getLong(MediaFormat.KEY_DURATION) / 1_000_000.0)
             codec = MediaCodec.createDecoderByType(format.getString(MediaFormat.KEY_MIME)!!)
@@ -546,7 +765,12 @@ private object Jukebox {
      * One song: decoded on its own thread into a small buffer of 48 kHz mono samples. Discord's
      * mic reads take from it; when it's full, decoding waits.
      */
-    class Track(val path: String, val loop: Boolean) : Thread("DeltacordJukebox") {
+    class Track(val path: String, val loop: Boolean, startAt: Double = 0.0) : Thread("DeltacordJukebox") {
+        /** Where (in 48 kHz samples) it started, so the time shown is right after a jump. */
+        val startSample = (startAt * RATE).toLong()
+        /** Started from the top (fades in) rather than jumped into. */
+        val startedFresh = startAt <= 0.0
+        private val seekTo = startAt
         private val ring = FloatArray(RATE * 2)
         private var readAt = 0
         private var writeAt = 0
@@ -557,7 +781,7 @@ private object Jukebox {
         @Volatile var error: String? = null
         @Volatile var durationSec = 0.0
         /** Samples (at 48 kHz) taken so far, for the position shown. */
-        @Volatile var played = 0L
+        @Volatile var played = startSample
         /** Where between two 48 kHz samples the last read ended (for other mic rates). */
         private var phase = 0.0
         private var last = 0f
@@ -612,7 +836,7 @@ private object Jukebox {
 
         override fun run() {
             try {
-                decode(path, loop, stop = { stopped }, onDuration = { durationSec = it }) { samples, count -> put(samples, count) }
+                decode(path, loop, stop = { stopped }, onDuration = { durationSec = it }, startAt = seekTo) { samples, count -> put(samples, count) }
             } catch (_: InterruptedException) {
             } catch (e: Throwable) {
                 if (!stopped) {
