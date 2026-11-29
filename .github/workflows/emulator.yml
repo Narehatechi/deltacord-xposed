@@ -32,7 +32,7 @@ jobs:
     env:
       DISCORD: ${{ inputs.discord || '354012' }}
       BUNDLE_URL: ${{ inputs.bundle_url || vars.EMULATOR_BUNDLE_URL || '' }}
-      WAIT: ${{ inputs.wait || '46' }}
+      WAIT: ${{ inputs.wait || '100' }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
