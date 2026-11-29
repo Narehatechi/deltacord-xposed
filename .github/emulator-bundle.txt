@@ -1,1 +1,1 @@
-ref:probe-accounts
+https://github.com/Narehatechi/deltacord-bundle/releases/latest/download/deltacord.min.js
