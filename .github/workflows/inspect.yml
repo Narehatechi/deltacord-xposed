@@ -1,0 +1,32 @@
+name: Inspect Discord
+on:
+  push:
+    branches: [inspect-discord]
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      DISCORD: "356011"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Discord
+        run: |
+          for mirror in https://tracker.vendetta.rocks https://tracker.vd.nexpid.xyz https://proxy.vd.ushie.dev; do
+            curl -fsSL --retry 2 --max-time 300 -o base.apk "$mirror/tracker/download/$DISCORD/base" && break
+          done
+          unzip -o -q base.apk assets/index.android.bundle -d d
+          ls -la d/assets
+      - name: Decompile
+        run: |
+          pip install hermes-dec
+          hbc-decompiler d/assets/index.android.bundle out.js > /dev/null 2>&1 || true
+          ls -la out.js
+      - name: Pull out the parts
+        run: |
+          mkdir -p r
+          python3 .github/scripts/inspect.py out.js r
+      - uses: actions/upload-artifact@v4
+        with:
+          name: inspect
+          path: r
