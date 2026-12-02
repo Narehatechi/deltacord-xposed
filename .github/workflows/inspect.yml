@@ -19,12 +19,10 @@ jobs:
               curl -fsSL --retry 3 --max-time 400 -o $v.apk "$mirror/tracker/download/$v/base" && break
             done
             {
-              echo "== badging"; $AAPT2 dump badging $v.apk | grep -i "icon" | head -20
-              echo "== mipmap and icon resources"
-              $AAPT2 dump resources $v.apk | grep -n -E "ic_launcher|mipmap/" | head -80
-              echo "== types"; $AAPT2 dump resources $v.apk | grep "^  type " | head -60
-              for f in $(unzip -Z1 $v.apk | grep -E "^res/.*(launcher|icon).*\.xml$" | head -12); do echo "== $f"; $AAPT2 dump xmltree --file "$f" $v.apk; done
-              echo "== icon-like files"; unzip -Z1 $v.apk | grep -iE "launcher|ic_logo|app_icon" | head -60
+              $AAPT2 dump resources $v.apk | sed -n '/mipmap\/ic_launcher_foreground/,/mipmap\/in_rainbows$/p'
+              for f in res/mipmap-anydpi-v26/ic_logo_square.xml res/mipmap-anydpi-v26/ic_logo_round.xml; do echo "== $f"; $AAPT2 dump xmltree --file "$f" $v.apk; done
+              echo "== mipmap configs"; $AAPT2 dump resources $v.apk | grep -A12 "mipmap/angry$" 
+              echo "== type spec"; $AAPT2 dump resources $v.apk | grep -B1 -A2 "type mipmap"
             } > r/icon-$v.txt 2>&1
           done
       - name: Publish
