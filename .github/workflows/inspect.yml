@@ -14,14 +14,14 @@ jobs:
         run: |
           mkdir -p r
           AAPT2=$(ls $ANDROID_HOME/build-tools/*/aapt2 | tail -1)
-          for v in 355010 356011; do
+          for v in 356011; do
             for mirror in https://tracker.vendetta.rocks https://tracker.vd.nexpid.xyz https://proxy.vd.ushie.dev; do
-              curl -fsSL --retry 2 --max-time 300 -o $v.apk "$mirror/tracker/download/$v/base" && break
+              curl -fsSL --retry 3 --max-time 400 -o $v.apk "$mirror/tracker/download/$v/base" && break
             done
             {
               echo "== badging"; $AAPT2 dump badging $v.apk | grep -i "icon" | head -20
               echo "== mipmap and icon resources"
-              $AAPT2 dump resources $v.apk | awk '/^  type /{t=$0} /resource .*(ic_launcher|ic_logo|mipmap)/{p=1} p&&NR<1e9{print t" | "$0; c++} /resource /&&!/ic_launcher|mipmap/{p=0}' | grep -v "^\s*$" | head -120
+              $AAPT2 dump resources $v.apk | grep -n -E "ic_launcher|mipmap/" | head -80
               echo "== types"; $AAPT2 dump resources $v.apk | grep "^  type " | head -60
               for f in $(unzip -Z1 $v.apk | grep -E "^res/.*(launcher|icon).*\.xml$" | head -12); do echo "== $f"; $AAPT2 dump xmltree --file "$f" $v.apk; done
               echo "== icon-like files"; unzip -Z1 $v.apk | grep -iE "launcher|ic_logo|app_icon" | head -60
