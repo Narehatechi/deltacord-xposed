@@ -10,21 +10,20 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Icon resources in Discord 355 and 356
+      - name: Download Discord
+        run: |
+          for mirror in https://tracker.vendetta.rocks https://tracker.vd.nexpid.xyz https://proxy.vd.ushie.dev; do
+            curl -fsSL --retry 3 --max-time 400 -o base.apk "$mirror/tracker/download/356011/base" && break
+          done
+          unzip -o -q base.apk assets/index.android.bundle -d d
+      - name: Decompile
+        run: |
+          pip install hermes-dec
+          hbc-decompiler d/assets/index.android.bundle out.js > /dev/null 2>&1 || true
+      - name: Pull out the parts
         run: |
           mkdir -p r
-          AAPT2=$(ls $ANDROID_HOME/build-tools/*/aapt2 | tail -1)
-          for v in 356011; do
-            for mirror in https://tracker.vendetta.rocks https://tracker.vd.nexpid.xyz https://proxy.vd.ushie.dev; do
-              curl -fsSL --retry 3 --max-time 400 -o $v.apk "$mirror/tracker/download/$v/base" && break
-            done
-            {
-              $AAPT2 dump resources $v.apk | sed -n '/mipmap\/ic_launcher_foreground/,/mipmap\/in_rainbows$/p'
-              for f in res/mipmap-anydpi-v26/ic_logo_square.xml res/mipmap-anydpi-v26/ic_logo_round.xml; do echo "== $f"; $AAPT2 dump xmltree --file "$f" $v.apk; done
-              echo "== mipmap configs"; $AAPT2 dump resources $v.apk | grep -A12 "mipmap/angry$" 
-              echo "== type spec"; $AAPT2 dump resources $v.apk | grep -B1 -A2 "type mipmap"
-            } > r/icon-$v.txt 2>&1
-          done
+          python3 .github/scripts/inspect.py out.js r
       - name: Publish
         run: |
           cd r
