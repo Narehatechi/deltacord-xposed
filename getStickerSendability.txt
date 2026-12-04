@@ -1,0 +1,666 @@
+4 hits
+
+======== at 74073565
+  r2 = function(a0) { // Environment: r2
+                            r3 = a0;
+                            r2 = r3.forEach;
+                            r1 = function(a0, a1) { // Environment: r1
+                                _fun136130: for(var _fun136130_ip = 0; ; ) switch(_fun136130_ip) {
+case 0:
+                                    r9 = a1;
+                                    r0 = undefined;
+                                    r18 = undefined;
+                                    r17 = undefined;
+                                    r16 = undefined;
+                                    r15 = undefined;
+                                    r3 = 0;
+                                    r4 = 0;
+                                    r7 = null;
+                                    r5 = null;
+                                    r6 = _closure0_slot10;
+                                    r1 = r6.getStickerById;
+                                    r6 = r1.bind(r6)(r9);
+                                    if(!(r7 != r6)) { _fun136130_ip = 576; continue _fun136130 }
+case 49:
+                                    r10 = _closure1_slot2;
+                                    r11 = _closure0_slot0;
+                                    r14 = r11;
+                                    r8 = _closure0_slot3;
+                                    r13 = r8;
+                                    r8 = r8[r51];
+                                    r20 = r11.bind(r0)(r8);
+                                    r12 = r20.getStickerSendability;
+                                    r11 = _closure1_slot3;
+                                    r8 = _closure1_slot1;
+                                    r8 = r12.bind(r20)(r6, r11, r8);
+                                    r8 = r10.bind(r0)(r6, r8);
+                                    if(!r8) { _fun136130_ip = 576; continue _fun136130 }
+case 112:
+                                    r8 = a0;
+                                    r12 = r8;
+                                    r10 = r12[Symbol.iterator];
+                                    r12 = r10().next;
+                                    r11 = 7;
+                                    r8 = 5;
+case 127:
+                                    r20 = r12;
+                                    r20 = r20().value;
+                                    r21 = r10;
+                                    if(!(r21 !== r0)) { _fun136130_ip = 437; continue _fun136130 }
+case 144:
+                                    r21 = r20.type;
+                                    r18 = r21;
+                                    r17 = r20.value;
+                                    r20 = _closure0_slot61;
+                                    r16 = r20.bind(r3)(r21);
+                                    r15 = 0;
+                                    r22 = _closure1_slot0;
+                                    r21 = r17;
+                                    r20 = _closure2_slot0;
+                                    if(r22) { _fun136130_ip = 208; continue _fun136130 }
+case 182:
+                                    if(!(r21 === r20)) { _fun136130_ip = 409; continue _fun136130 }
+case 189:
+                                    r23 = _closure0_slot46;
+                                    r22 = r16;
+                                    r15 = r23 * r22;
+                                    r5 = r17;
+                                    _fun136130_ip = 409; continue _fun136130;
+case 208:
+                                    if(!(r21 !== r20)) { _fun136130_ip = 398; continue _fun136130 }
+case 215:
+                                    r22 = _closure2_slot1;
+                                    r21 = r22.test;
+                                    r20 = r17;
+                                    r20 = r21.bind(r22)(r20);
+                                    if(r20) { _fun136130_ip = 389; continue _fun136130 }
+case 238:
+                                    r21 = r18;
+                                    r22 = _closure0_slot0;
+                                    r14 = r22;
+                                    r20 = _closure0_slot3;
+                                    r13 = r20;
+                                    r20 = r20[r36];
+                                    r20 = r22.bind(r0)(r20);
+                                    r20 = r20.StickerMetadataTypes;
+                                    r20 = r20.GUILD_NAME;
+                                    r20 = r21 !== r20;
+                                    if(!r20) { _fun136130_ip = 317; continue _fun136130 }
+case 283:
+                                    r22 = r18;
+                                    r23 = r14;
+                                    r21 = r13;
+                                    r21 = r21[r36];
+                                    r21 = r23.bind(r0)(r21);
+                                    r21 = r21.StickerMetadataTypes;
+                                    r21 = r21.PACK_NAME;
+                                    r20 = r22 !== r21;
+case 317:
+                                    if(!r20) { _fun136130_ip = 354; continue _fun136130 }
+case 320:
+                                    r22 = r18;
+                                    r23 = r14;
+                                    r21 = r13;
+                                    r21 = r21[r36];
+                                    r21 = r23.bind(r0)(r21);
+                                    r21 = r21.StickerMetadataTypes;
+                                    r21 = r21.STICKER_NAME;
+                                    r20 = r22 !== r21;
+case 354:
+                                    if(r20) { _fun136130_ip = 377; continue _fun136130 }
+case 357:
+                                    r23 = _closure2_slot2;
+                                    r22 = r23.test;
+                                    r21 = r17;
+                                    r21 = r22.bind(r23)(r21);
+                                    r20 = !r21;
+case 377:
+                                    if(r20) { _fun136130_ip = 409; continue _fun136130 }
+case 380:
+                                    r20 = r16;
+                                    r15 = r8 * r20;
+                                    _fun136130_ip = 409; continue _fun136130;
+case 389:
+                                    r20 = r16;
+                                    r15 = r11 * r20;
+                                    _fun136130_ip = 409; continue _fun136130;
+case 398:
+                                    r21 = _closure0_slot46;
+                                    r20 = r16;
+                                    r15 = r21 
+======== at 76408875
+            r13 = r6.comparator;
+                r4 = r13 == r3;
+                r11 = undefined;
+                if(r4) { _fun40120_ip = 444; continue _fun40120 }
+case 434:
+                r12 = r13.toLocaleLowerCase;
+                r11 = r12.bind(r13)();
+case 444:
+                r9 = r11;
+case 447:
+                if(!(r9 == r3)) { _fun40120_ip = 455; continue _fun40120 }
+case 451:
+                r9 = '';
+case 455:
+                r3 = r10 < r9;
+                r0 = -1;
+                if(r3) { _fun40120_ip = 483; continue _fun40120 }
+case 468:
+                r3 = r10 > r9;
+                r1 = 0;
+                if(!r3) { _fun40120_ip = 480; continue _fun40120 }
+case 477:
+                r1 = 1;
+case 480:
+                r0 = r1;
+case 483:
+                return r0;
+case 485:
+                r7 = r8 - r7;
+                return r7;
+case 491:
+                r6 = r6.score;
+                r5 = r5.score;
+                r5 = r6 - r5;
+                return r5;
+            }
+        };
+        r2['default'] = r1;
+        return r0;
+    };
+    r8 = r10.bind(r5)(r8, r0, r9);
+    r10 = r7.__d;
+    r0 = 6829;
+    r9 = [4825, 6616, 1071, 2173, 6386, 4850, 2];
+    r8 = function(a0, a1, a2, a3, a4, a5, a6) {
+        r7 = a1;
+        var _closure0_slot0 = r7;
+        r8 = a2;
+        var _closure0_slot1 = r8;
+        r3 = a3;
+        var _closure0_slot2 = r3;
+        r3 = a5;
+        r6 = a6;
+        var _closure0_slot3 = r6;
+        r4 = function(a0, a1, a2) { // Original name: getStickerSendability, environment: r2
+            _fun40121: for(var _fun40121_ip = 0; ; ) switch(_fun40121_ip) {
+case 0:
+                r11 = a1;
+                r1 = null;
+                if(!(r1 != r11)) { _fun40121_ip = 398; continue _fun40121 }
+case 15:
+                r4 = a0;
+                r5 = _closure0_slot1;
+                r6 = _closure0_slot3;
+                r3 = r6[r3];
+                r0 = undefined;
+                r5 = r5.bind(r0)(r3);
+                r3 = r5.canUseCustomStickersEverywhere;
+                r7 = r3.bind(r5)(r11);
+                r5 = _closure0_slot0;
+                r3 = r6[r4];
+                r8 = r5.bind(r0)(r3);
+                r3 = r8.isStandardSticker;
+                r3 = r3.bind(r8)(r4);
+                if(r3) { _fun40121_ip = 346; continue _fun40121 }
+case 78:
+                r3 = r6[r4];
+                r5 = r5.bind(r0)(r3);
+                r3 = r5.isGuildSticker;
+                r3 = r3.bind(r5)(r4);
+                if(!r3) { _fun40121_ip = 108; continue _fun40121 }
+case 101:
+                r10 = a2;
+                if(!(r1 == r10)) { _fun40121_ip = 123; continue _fun40121 }
+case 108:
+                r3 = _closure0_slot7;
+                r3 = r3.NONSENDABLE;
+                _fun40121_ip = 344; continue _fun40121;
+case 123:
+                r9 = _closure0_slot4;
+                r8 = r9.getSelfMember;
+                r5 = r4.guild_id;
+                r5 = r8.bind(r9)(r5);
+                if(!(r1 != r5)) { _fun40121_ip = 331; continue _fun40121 }
+case 150:
+                r5 = r4.available;
+                if(r5) { _fun40121_ip = 174; continue _fun40121 }
+case 159:
+                r5 = _closure0_slot7;
+                r5 = r5.SENDABLE_WITH_BOOSTED_GUILD;
+                _fun40121_ip = 329; continue _fun40121;
+case 174:
+                r8 = r10.guild_id;
+                if(!(r1 != r8)) { _fun40121_ip = 210; continue _fun40121 }
+case 183:
+                r9 = r10.guild_id;
+                r8 = '';
+                if(!(r8 !== r9)) { _fun40121_ip = 210; continue _fun40121 }
+case 196:
+                r9 = r10.guild_id;
+                r8 = r4.guild_id;
+                if(!(r9 !== r8)) { _fun40121_ip = 316; continue _fun40121 }
+case 210:
+                r8 = r10.guild_id;
+                if(!(r1 != r8)) { _fun40121_ip = 290; continue _fun40121 }
+case 219:
+                r8 = _closure0_slot2;
+                r6 = r6[r5];
+                r9 = r8.bind(r0)(r6);
+                r8 = r9.can;
+                r6 = {'permission': null, 'user': null, 'context': null};
+                r12 = _closure0_slot6;
+                r12 = r12.USE_EXTERNAL_STICKERS;
+                r6[0] = r12;
+                r6[1] = r11;
+                r6[2] = r10;
+                r6 = r8.bind(r9)(r6);
+                if(r6) { _fun40121_ip = 290; continue _fun40121 }
+case 278:
+                r6 = _closure0_slot7;
+                r6 = r6.NONSENDABLE;
+                _fun40121_ip = 314; continue _fun40121;
+case 290:
+                r8 = _closure0_slot7;
+                if(r7) { _fun40121_ip = 305; continue _fun40121 }
+case 297:
+                r7 = r8.SENDABLE_WITH_PREMIUM;
+                _fun40121_ip = 311; continue _fun40121;
+case 305:
+                r7 = r8.SENDABLE;
+case 311:
+                r6 = r7;
+case 314:
+                _fun40121_ip = 326; continue _fun40121;
+case 316:
+                r7 = _closure0_slot7;
+                r6 = r7.SENDABLE;
+case 326:
+                r5 = r6;
+case 329:
+                _fun40121_ip = 341; continue _fun40121;
+case 331:
+                r6 = _closure0_slot7;
+                r5 = r6.NONSENDABLE;
+case 341:
+                r3 = r5;
+case 344:
+                _fun40121_ip = 396; continue _fun40121;
+case 346:
+                r6 = _closure0_slot5;
+                r5 = r6.getStickerPack;
+                r4 = r4.pack_id;
+                r4 = r5.bind(r6)(r4);
+                if(!(r1 != r4)) { _fun40121_ip = 383; continue _fun40121 }
+case 371:
+                r4 = _closure0_slot7;
+                r4 = r4.SENDABLE;
+                _fun40121_ip = 393; continue _fun40121;
+case 383:
+                r5 = _closure0_slot7;
+                r4 = r5.NONSENDABLE;
+case 393:
+                r3 = r4;
+case 396:
+                return r3;
+case 398:
+                r2 = _closure0_slot7;
+                r2 = r2.NONSENDABLE;
+                return r2;
+            }
+        };
+        var _closure0_slot8 = r4;
+        r5 = global;
+        r11 = r5.Object;
+        r10 = r11.defineProperty;
+        r9 = '__esModule';
+        r5 = {'value': true};
+        r5 = r10.bind(r11)(r3, r9, r5);
+        r5 = r6[r0];
+        r1 = undefined;
+        r5 = r8.bind(r1)(r5);
+        var _closure0_slot4 = r5;
+        r5 = r6[r1];
+        r5 = r8.bind(r1)(r5);
+        var _closure0_slot5 = r5;
+        r5 = r6[r2];
+        r5 = r7.bind(r1)(r5);
+        r5 = r5.Permissions;
+        var _closure0_slot6 = r5;
+        r5 = {};
+        r0 = 0;
+        r5['SENDABLE'] = r0;
+        r8 = 'SENDABLE';
+        r5[r0] = r8;
+   
+======== at 76414476
+ r5 = _closure0_slot7;
+                r4 = r5.NONSENDABLE;
+case 393:
+                r3 = r4;
+case 396:
+                return r3;
+case 398:
+                r2 = _closure0_slot7;
+                r2 = r2.NONSENDABLE;
+                return r2;
+            }
+        };
+        var _closure0_slot8 = r4;
+        r5 = global;
+        r11 = r5.Object;
+        r10 = r11.defineProperty;
+        r9 = '__esModule';
+        r5 = {'value': true};
+        r5 = r10.bind(r11)(r3, r9, r5);
+        r5 = r6[r0];
+        r1 = undefined;
+        r5 = r8.bind(r1)(r5);
+        var _closure0_slot4 = r5;
+        r5 = r6[r1];
+        r5 = r8.bind(r1)(r5);
+        var _closure0_slot5 = r5;
+        r5 = r6[r2];
+        r5 = r7.bind(r1)(r5);
+        r5 = r5.Permissions;
+        var _closure0_slot6 = r5;
+        r5 = {};
+        r0 = 0;
+        r5['SENDABLE'] = r0;
+        r8 = 'SENDABLE';
+        r5[r0] = r8;
+        r0 = 1;
+        r5['SENDABLE_WITH_PREMIUM'] = r0;
+        r8 = 'SENDABLE_WITH_PREMIUM';
+        r5[r0] = r8;
+        r0 = 2;
+        r5['NONSENDABLE'] = r0;
+        r8 = 'NONSENDABLE';
+        r5[r0] = r8;
+        r0 = 3;
+        r5['SENDABLE_WITH_BOOSTED_GUILD'] = r0;
+        r8 = 'SENDABLE_WITH_BOOSTED_GUILD';
+        r5[r0] = r8;
+        var _closure0_slot7 = r5;
+        r6 = r6[r6];
+        r8 = r7.bind(r1)(r6);
+        r7 = r8.fileFinishedImporting;
+        r6 = 'modules/stickers/StickerSendability.tsx';
+        r6 = r7.bind(r8)(r6);
+        r3['StickerSendability'] = r5;
+        r3['getStickerSendability'] = r4;
+        r2 = function(a0, a1, a2) { // Original name: isSendableSticker, environment: r2
+            r5 = _closure0_slot8;
+            r0 = undefined;
+            r4 = a2;
+            r3 = a1;
+            r2 = a0;
+            r2 = r5.bind(r0)(r2, r3, r4);
+            r1 = _closure0_slot7;
+            r1 = r1.SENDABLE;
+            r0 = r2 === r1;
+            return r0;
+        };
+        r3['isSendableSticker'] = r2;
+        return r1;
+    };
+    r8 = r10.bind(r5)(r8, r0, r9);
+    r10 = r7.__d;
+    r0 = 6830;
+    r9 = [5, 5961, 5963, 1071, 1081, 1284, 6831, 572, 6832, 6350, 6833, 1255, 4743, 12, 5860, 1112, 6834, 2];
+    r8 = function(a0, a1, a2, a3, a4, a5, a6) {
+        r5 = a1;
+        var _closure0_slot0 = r5;
+        r7 = a2;
+        var _closure0_slot1 = r7;
+        r3 = a5;
+        r4 = a6;
+        var _closure0_slot2 = r4;
+        r6 = function() { // Original name: _fetchDefaultSoundsFromApi2, environment: r2
+            _fun40123: for(var _fun40123_ip = 0; ; ) switch(_fun40123_ip) {
+case 0:
+                r0 = undefined;
+                r1 = undefined;
+                r3 = this;
+                r5 = _closure0_slot3;
+                r2 = function() { // Environment: r4
+                    r0 = 0;
+                    var _closure1_slot4 = r0;
+                    var _closure1_slot5 = r0;
+                    var _closure1_slot3 = r0;
+                    r1 = function* () { // Original name: ?anon_0_, environment: r1
+                        _fun123717: for(var _fun123717_ip = 0; ; ) switch(_fun123717_ip) {
+case 0:
+                            r0 = _closure1_slot5;
+                            r2 = r0;
+                            r4 = 2;
+                            if(!(r0 !== r4)) { _fun123717_ip = 612; continue _fun123717 }
+case 20:
+                            r0 = arguments[1];
+                            r3 = arguments[0];
+                            r11 = r2;
+                            r7 = 3;
+                            r5 = 1;
+                            r10 = 0;
+                            r8 = undefined;
+                            if(!(r11 !== r7)) { _fun123717_ip = 574; continue _fun123717 }
+case 49:
+                            r2 = r4;
+                            _closure1_slot5 = r4;
+                            r11 = _closure1_slot4;
+                            if(!(r10 !== r11)) { _fun123717_ip = 356; continue _fun123717 }
+case 67:
+                            if(!(r5 !== r11)) { _fun123717_ip = 213; continue _fun123717 }
+case 74:
+                            if(!(r3 !== r5)) { _fun123717_ip = 204; continue _fun123717 }
+case 81:
+                            if(!(r3 !== r4)) { _fun123717_ip = 177; continue _fun123717 }
+case 85:
+                            r14 = _closure1_slot0;
+                            r11 = _closure1_slot1;
+                            r15 = r0.body;
+                            r13 = r15.map;
+                            r12 = function(a0) { // Environment: r12
+                                r3 = _closure0_slot0;
+                                r2 = _closure0_slot2;
+                                r2 = r2[r6];
+                                r0 = undefined;
+                                r4 = r3.bind(r0)(r2);
+                                r3 = r4.soundboardSoundFromAPI;
+                                r2 = _closure0_slot5;
+                                r1 = a0;
+                                r1 = r3.bind(r4)(r1, r2);
+                                return r1;
+                            };
+                            r12 = r13.bind(r15)(r12);
+                            _env_r14_slot0 = r12;
+                            r12 = _env_r11_slot1;
+                            r11 = _env_r11_slot2;
+                            r11 = r11[r7];
+                            r13 = r12.bind(r8)(r11);
+                            r12 = r13.dispatch;
+                            r11 = {'type': 'SOUNDBOARD_FETCH_DEFAULT_SOUNDS_SUCCESS', 'soundboardSounds': null};
+                            r14 = _env_r14_slot0;
+                            r11[1] = r14;
+                            r11 = r12.bind(r13)(r11);
+                            _closure1_slot3 = r10;
+                            _fun123717_ip = 337; continue _fun123717;
+case 177:
+                            _closure1_slot3 = r10;
+                            r2 = r7;
+                            _closure1_slot5 = r7;
+                            r11 = {'value': null, 'done': true};
+                            r11[0] = r0;
+                            return r11;
+case 204:
+                            r2 = r7;
+                            _closure1_slot5 = r7;
+                            throw r0;
+case 213:
+                            r11 = _closure1_slot0;
+                            r14 = _closure1_slot1;
+                            r12 = _closure1_slot2;
+                            r6 = r12;
+                            _closure1_slot3 = r10;
+                            _env_r11_slot1 = r12;
+                  
+======== at 151915457
+0;
+                            r1 = undefined;
+                            r4 = r4.bind(r1)(r0);
+                            r3 = _closure1_slot4;
+                            r2 = null;
+                            r3 = r3.bind(r1)(r2);
+                            return r1;
+                        };
+                        r2 = r3.bind(r5)(r2);
+                        _fun99309_ip = 309; continue _fun99309;
+case 61:
+                        r3 = _closure0_slot0;
+                        r2 = _closure0_slot2;
+                        r2 = r2[r18];
+                        r3 = r3.bind(r0)(r2);
+                        r2 = r3.searchAllStickers;
+                        r9 = r2.bind(r3)(r4);
+                        r3 = _closure0_slot7;
+                        r2 = r3.getCurrentUser;
+                        r6 = r2.bind(r3)();
+                        r4 = new Array(0);
+                        r3 = new Array(0);
+                        r2 = r9;
+                        r5 = r2[Symbol.iterator];
+                        r2 = r5().next;
+case 121:
+                        r9 = r2;
+                        r12 = r9().value;
+                        r9 = r5;
+                        if(!(r9 !== r0)) { _fun99309_ip = 282; continue _fun99309 }
+case 138:
+                        r8 = r12;
+                        r10 = _closure0_slot0;
+                        r9 = _closure0_slot2;
+                        r9 = r9[r19];
+                        r11 = r10.bind(r0)(r9);
+                        r10 = r11.getStickerSendability;
+                        r9 = _closure1_slot0;
+                        r10 = r10.bind(r11)(r12, r6, r9);
+                        r11 = _closure0_slot0;
+                        r9 = _closure0_slot2;
+                        r9 = r9[r19];
+                        r9 = r11.bind(r0)(r9);
+                        r9 = r9.StickerSendability;
+                        r9 = r9.SENDABLE_WITH_PREMIUM;
+                        if(!(r10 === r9)) { _fun99309_ip = 242; continue _fun99309 }
+case 208:
+                        r10 = _closure0_slot0;
+                        r9 = _closure0_slot2;
+                        r9 = r9[r20];
+                        r11 = r10.bind(r0)(r9);
+                        r10 = r11.isGuildSticker;
+                        r9 = r8;
+                        r9 = r10.bind(r11)(r9);
+                        if(r9) { _fun99309_ip = 257; continue _fun99309 }
+case 242:
+                        r10 = r3.push;
+                        r9 = r8;
+                        r9 = r10.bind(r3)(r9);
+                        _fun99309_ip = 270; continue _fun99309;
+case 257:
+                        r10 = r4.push;
+                        r9 = r8;
+                        r9 = r10.bind(r4)(r9);
+case 270:
+                        _fun99309_ip = 121; continue _fun99309;
+case 275:
+                        CatchBlockStart(arg_register=2);
+                        r5.return();
+                        throw r2;
+case 282:
+                        r2 = _closure1_slot4;
+                        r1 = {'nitroLocked': null, 'rest': null};
+                        r1[0] = r4;
+                        r1[1] = r3;
+                        r1 = r2.bind(r0)(r1);
+case 309:
+                        return r0;
+                    }
+                };
+                r34 = r10.bind(r8)(r6, r9);
+                r10 = r8.useEffect;
+                r6 = r23.id;
+                r9 = new Array(2);
+                r9[0] = r6;
+                r6 = r23.guild_id;
+                r9[1] = r6;
+                r6 = function() { // Environment: r4
+                    r2 = _closure0_slot1;
+                    r1 = _closure0_slot2;
+                    r1 = r1[r10];
+                    r0 = undefined;
+                    r4 = r2.bind(r0)(r1);
+                    r3 = r4.track;
+                    r1 = _closure0_slot9;
+                    r2 = r1.CHAT_INPUT_COMPONENT_VIEWED;
+                    r1 = {'type': null, 'channel_id': null, 'guild_id': null};
+                    r5 = _closure0_slot14;
+                    r5 = r5.STICKER;
+                    r1[0] = r5;
+                    r5 = _closure1_slot0;
+                    r6 = r5.id;
+                    r1[1] = r6;
+                    r5 = r5.guild_id;
+                    r1[2] = r5;
+                    r1 = r3.bind(r4)(r2, r1);
+                    return r0;
+                };
+                r6 = r10.bind(r8)(r6, r9);
+                r9 = r8.useCallback;
+                r6 = new Array(3);
+                r6[0] = r23;
+                r6[1] = r5;
+                r6[2] = r7;
+                r5 = function(a0) { // Environment: r4
+                    _fun99311: for(var _fun99311_ip = 0; ; ) switch(_fun99311_ip) {
+case 0:
+                        r3 = a0;
+                        r8 = _closure0_slot0;
+                        r7 = _closure0_slot2;
+                        r5 = r7[r19];
+                        r0 = undefined;
+                        r10 = r8.bind(r0)(r5);
+                        r6 = r10.getStickerSendability;
+                        r9 = _closure0_slot7;
+                        r5 = r9.getCurrentUser;
+                        r5 = r5.bind(r9)();
+                        r9 = _closure1_slot0;
+                        r6 = r6.bind(r10)(r3, r5, r9);
+                        r5 = r7[r19];
+                        r5 = r8.bind(r0)(r5);
+                        r5 = r5.StickerSendability;
+                        r5 = r5.SENDABLE;
+                        if(!(r6 !== r5)) { _fun99311_ip = 648; continue _fun99311 }
+case 86:
+                        r5 = r7[r19];
+                        r5 = r8.bind(r0)(r5);
+                        r5 = r5.StickerSendability;
+                        r5 = r5.SENDABLE_WITH_PREMIUM;
+                        if(!(r6 !== r5)) { _fun99311_ip = 231; continue _fun99311 }
+case 111:
+                        r5 = r7[r19];
+                        r5 = r8.bind(r0)(r5);
+                        r5 = r5.StickerSendability;
+                        r5 = r5.SENDABLE_WITH_BOOSTED_GUILD;
+                        if(!(r6 === r5)) { _fun99311_ip = 657; continue _fun99311 }
+case 139:
+                        r6 = _closure0_slot1;
+                        r5 = r7[r23];
+                        r11 = r6.bind(r0)(r5);
+                        r10 = r11.open;
+                        r6 = {'text': null};
+                        r5 = r7[r24];
+                        r5 = r8.bind(r0)(r5);
+                        r13 = r5.intl;
+                        r12 = r13.string;
+                        r5 = r7[r24];
+          

@@ -1,0 +1,638 @@
+4 hits
+
+======== at 76414560
+  r3 = r4;
+case 396:
+                return r3;
+case 398:
+                r2 = _closure0_slot7;
+                r2 = r2.NONSENDABLE;
+                return r2;
+            }
+        };
+        var _closure0_slot8 = r4;
+        r5 = global;
+        r11 = r5.Object;
+        r10 = r11.defineProperty;
+        r9 = '__esModule';
+        r5 = {'value': true};
+        r5 = r10.bind(r11)(r3, r9, r5);
+        r5 = r6[r0];
+        r1 = undefined;
+        r5 = r8.bind(r1)(r5);
+        var _closure0_slot4 = r5;
+        r5 = r6[r1];
+        r5 = r8.bind(r1)(r5);
+        var _closure0_slot5 = r5;
+        r5 = r6[r2];
+        r5 = r7.bind(r1)(r5);
+        r5 = r5.Permissions;
+        var _closure0_slot6 = r5;
+        r5 = {};
+        r0 = 0;
+        r5['SENDABLE'] = r0;
+        r8 = 'SENDABLE';
+        r5[r0] = r8;
+        r0 = 1;
+        r5['SENDABLE_WITH_PREMIUM'] = r0;
+        r8 = 'SENDABLE_WITH_PREMIUM';
+        r5[r0] = r8;
+        r0 = 2;
+        r5['NONSENDABLE'] = r0;
+        r8 = 'NONSENDABLE';
+        r5[r0] = r8;
+        r0 = 3;
+        r5['SENDABLE_WITH_BOOSTED_GUILD'] = r0;
+        r8 = 'SENDABLE_WITH_BOOSTED_GUILD';
+        r5[r0] = r8;
+        var _closure0_slot7 = r5;
+        r6 = r6[r6];
+        r8 = r7.bind(r1)(r6);
+        r7 = r8.fileFinishedImporting;
+        r6 = 'modules/stickers/StickerSendability.tsx';
+        r6 = r7.bind(r8)(r6);
+        r3['StickerSendability'] = r5;
+        r3['getStickerSendability'] = r4;
+        r2 = function(a0, a1, a2) { // Original name: isSendableSticker, environment: r2
+            r5 = _closure0_slot8;
+            r0 = undefined;
+            r4 = a2;
+            r3 = a1;
+            r2 = a0;
+            r2 = r5.bind(r0)(r2, r3, r4);
+            r1 = _closure0_slot7;
+            r1 = r1.SENDABLE;
+            r0 = r2 === r1;
+            return r0;
+        };
+        r3['isSendableSticker'] = r2;
+        return r1;
+    };
+    r8 = r10.bind(r5)(r8, r0, r9);
+    r10 = r7.__d;
+    r0 = 6830;
+    r9 = [5, 5961, 5963, 1071, 1081, 1284, 6831, 572, 6832, 6350, 6833, 1255, 4743, 12, 5860, 1112, 6834, 2];
+    r8 = function(a0, a1, a2, a3, a4, a5, a6) {
+        r5 = a1;
+        var _closure0_slot0 = r5;
+        r7 = a2;
+        var _closure0_slot1 = r7;
+        r3 = a5;
+        r4 = a6;
+        var _closure0_slot2 = r4;
+        r6 = function() { // Original name: _fetchDefaultSoundsFromApi2, environment: r2
+            _fun40123: for(var _fun40123_ip = 0; ; ) switch(_fun40123_ip) {
+case 0:
+                r0 = undefined;
+                r1 = undefined;
+                r3 = this;
+                r5 = _closure0_slot3;
+                r2 = function() { // Environment: r4
+                    r0 = 0;
+                    var _closure1_slot4 = r0;
+                    var _closure1_slot5 = r0;
+                    var _closure1_slot3 = r0;
+                    r1 = function* () { // Original name: ?anon_0_, environment: r1
+                        _fun123717: for(var _fun123717_ip = 0; ; ) switch(_fun123717_ip) {
+case 0:
+                            r0 = _closure1_slot5;
+                            r2 = r0;
+                            r4 = 2;
+                            if(!(r0 !== r4)) { _fun123717_ip = 612; continue _fun123717 }
+case 20:
+                            r0 = arguments[1];
+                            r3 = arguments[0];
+                            r11 = r2;
+                            r7 = 3;
+                            r5 = 1;
+                            r10 = 0;
+                            r8 = undefined;
+                            if(!(r11 !== r7)) { _fun123717_ip = 574; continue _fun123717 }
+case 49:
+                            r2 = r4;
+                            _closure1_slot5 = r4;
+                            r11 = _closure1_slot4;
+                            if(!(r10 !== r11)) { _fun123717_ip = 356; continue _fun123717 }
+case 67:
+                            if(!(r5 !== r11)) { _fun123717_ip = 213; continue _fun123717 }
+case 74:
+                            if(!(r3 !== r5)) { _fun123717_ip = 204; continue _fun123717 }
+case 81:
+                            if(!(r3 !== r4)) { _fun123717_ip = 177; continue _fun123717 }
+case 85:
+                            r14 = _closure1_slot0;
+                            r11 = _closure1_slot1;
+                            r15 = r0.body;
+                            r13 = r15.map;
+                            r12 = function(a0) { // Environment: r12
+                                r3 = _closure0_slot0;
+                                r2 = _closure0_slot2;
+                                r2 = r2[r6];
+                                r0 = undefined;
+                                r4 = r3.bind(r0)(r2);
+                                r3 = r4.soundboardSoundFromAPI;
+                                r2 = _closure0_slot5;
+                                r1 = a0;
+                                r1 = r3.bind(r4)(r1, r2);
+                                return r1;
+                            };
+                            r12 = r13.bind(r15)(r12);
+                            _env_r14_slot0 = r12;
+                            r12 = _env_r11_slot1;
+                            r11 = _env_r11_slot2;
+                            r11 = r11[r7];
+                            r13 = r12.bind(r8)(r11);
+                            r12 = r13.dispatch;
+                            r11 = {'type': 'SOUNDBOARD_FETCH_DEFAULT_SOUNDS_SUCCESS', 'soundboardSounds': null};
+                            r14 = _env_r14_slot0;
+                            r11[1] = r14;
+                            r11 = r12.bind(r13)(r11);
+                            _closure1_slot3 = r10;
+                            _fun123717_ip = 337; continue _fun123717;
+case 177:
+                            _closure1_slot3 = r10;
+                            r2 = r7;
+                            _closure1_slot5 = r7;
+                            r11 = {'value': null, 'done': true};
+                            r11[0] = r0;
+                            return r11;
+case 204:
+                            r2 = r7;
+                            _closure1_slot5 = r7;
+                            throw r0;
+case 213:
+                            r11 = _closure1_slot0;
+                            r14 = _closure1_slot1;
+                            r12 = _closure1_slot2;
+                            r6 = r12;
+                            _closure1_slot3 = r10;
+                            _env_r11_slot1 = r12;
+                            r13 = _env_r14_slot1;
+                            r12 = _env_r14_slot2;
+  
+======== at 76414900
+'value': true};
+        r5 = r10.bind(r11)(r3, r9, r5);
+        r5 = r6[r0];
+        r1 = undefined;
+        r5 = r8.bind(r1)(r5);
+        var _closure0_slot4 = r5;
+        r5 = r6[r1];
+        r5 = r8.bind(r1)(r5);
+        var _closure0_slot5 = r5;
+        r5 = r6[r2];
+        r5 = r7.bind(r1)(r5);
+        r5 = r5.Permissions;
+        var _closure0_slot6 = r5;
+        r5 = {};
+        r0 = 0;
+        r5['SENDABLE'] = r0;
+        r8 = 'SENDABLE';
+        r5[r0] = r8;
+        r0 = 1;
+        r5['SENDABLE_WITH_PREMIUM'] = r0;
+        r8 = 'SENDABLE_WITH_PREMIUM';
+        r5[r0] = r8;
+        r0 = 2;
+        r5['NONSENDABLE'] = r0;
+        r8 = 'NONSENDABLE';
+        r5[r0] = r8;
+        r0 = 3;
+        r5['SENDABLE_WITH_BOOSTED_GUILD'] = r0;
+        r8 = 'SENDABLE_WITH_BOOSTED_GUILD';
+        r5[r0] = r8;
+        var _closure0_slot7 = r5;
+        r6 = r6[r6];
+        r8 = r7.bind(r1)(r6);
+        r7 = r8.fileFinishedImporting;
+        r6 = 'modules/stickers/StickerSendability.tsx';
+        r6 = r7.bind(r8)(r6);
+        r3['StickerSendability'] = r5;
+        r3['getStickerSendability'] = r4;
+        r2 = function(a0, a1, a2) { // Original name: isSendableSticker, environment: r2
+            r5 = _closure0_slot8;
+            r0 = undefined;
+            r4 = a2;
+            r3 = a1;
+            r2 = a0;
+            r2 = r5.bind(r0)(r2, r3, r4);
+            r1 = _closure0_slot7;
+            r1 = r1.SENDABLE;
+            r0 = r2 === r1;
+            return r0;
+        };
+        r3['isSendableSticker'] = r2;
+        return r1;
+    };
+    r8 = r10.bind(r5)(r8, r0, r9);
+    r10 = r7.__d;
+    r0 = 6830;
+    r9 = [5, 5961, 5963, 1071, 1081, 1284, 6831, 572, 6832, 6350, 6833, 1255, 4743, 12, 5860, 1112, 6834, 2];
+    r8 = function(a0, a1, a2, a3, a4, a5, a6) {
+        r5 = a1;
+        var _closure0_slot0 = r5;
+        r7 = a2;
+        var _closure0_slot1 = r7;
+        r3 = a5;
+        r4 = a6;
+        var _closure0_slot2 = r4;
+        r6 = function() { // Original name: _fetchDefaultSoundsFromApi2, environment: r2
+            _fun40123: for(var _fun40123_ip = 0; ; ) switch(_fun40123_ip) {
+case 0:
+                r0 = undefined;
+                r1 = undefined;
+                r3 = this;
+                r5 = _closure0_slot3;
+                r2 = function() { // Environment: r4
+                    r0 = 0;
+                    var _closure1_slot4 = r0;
+                    var _closure1_slot5 = r0;
+                    var _closure1_slot3 = r0;
+                    r1 = function* () { // Original name: ?anon_0_, environment: r1
+                        _fun123717: for(var _fun123717_ip = 0; ; ) switch(_fun123717_ip) {
+case 0:
+                            r0 = _closure1_slot5;
+                            r2 = r0;
+                            r4 = 2;
+                            if(!(r0 !== r4)) { _fun123717_ip = 612; continue _fun123717 }
+case 20:
+                            r0 = arguments[1];
+                            r3 = arguments[0];
+                            r11 = r2;
+                            r7 = 3;
+                            r5 = 1;
+                            r10 = 0;
+                            r8 = undefined;
+                            if(!(r11 !== r7)) { _fun123717_ip = 574; continue _fun123717 }
+case 49:
+                            r2 = r4;
+                            _closure1_slot5 = r4;
+                            r11 = _closure1_slot4;
+                            if(!(r10 !== r11)) { _fun123717_ip = 356; continue _fun123717 }
+case 67:
+                            if(!(r5 !== r11)) { _fun123717_ip = 213; continue _fun123717 }
+case 74:
+                            if(!(r3 !== r5)) { _fun123717_ip = 204; continue _fun123717 }
+case 81:
+                            if(!(r3 !== r4)) { _fun123717_ip = 177; continue _fun123717 }
+case 85:
+                            r14 = _closure1_slot0;
+                            r11 = _closure1_slot1;
+                            r15 = r0.body;
+                            r13 = r15.map;
+                            r12 = function(a0) { // Environment: r12
+                                r3 = _closure0_slot0;
+                                r2 = _closure0_slot2;
+                                r2 = r2[r6];
+                                r0 = undefined;
+                                r4 = r3.bind(r0)(r2);
+                                r3 = r4.soundboardSoundFromAPI;
+                                r2 = _closure0_slot5;
+                                r1 = a0;
+                                r1 = r3.bind(r4)(r1, r2);
+                                return r1;
+                            };
+                            r12 = r13.bind(r15)(r12);
+                            _env_r14_slot0 = r12;
+                            r12 = _env_r11_slot1;
+                            r11 = _env_r11_slot2;
+                            r11 = r11[r7];
+                            r13 = r12.bind(r8)(r11);
+                            r12 = r13.dispatch;
+                            r11 = {'type': 'SOUNDBOARD_FETCH_DEFAULT_SOUNDS_SUCCESS', 'soundboardSounds': null};
+                            r14 = _env_r14_slot0;
+                            r11[1] = r14;
+                            r11 = r12.bind(r13)(r11);
+                            _closure1_slot3 = r10;
+                            _fun123717_ip = 337; continue _fun123717;
+case 177:
+                            _closure1_slot3 = r10;
+                            r2 = r7;
+                            _closure1_slot5 = r7;
+                            r11 = {'value': null, 'done': true};
+                            r11[0] = r0;
+                            return r11;
+case 204:
+                            r2 = r7;
+                            _closure1_slot5 = r7;
+                            throw r0;
+case 213:
+                            r11 = _closure1_slot0;
+                            r14 = _closure1_slot1;
+                            r12 = _closure1_slot2;
+                            r6 = r12;
+                            _closure1_slot3 = r10;
+                            _env_r11_slot1 = r12;
+                            r13 = _env_r14_slot1;
+                            r12 = _env_r14_slot2;
+                            r12 = r12[r7];
+                            r15 = r13.bind(r8)(r12);
+                            r13 = r15.dispatch;
+                            r12 = {'type': 'SOUNDBOARD_FETCH_DEFAULT_SOUNDS_FAILURE'};
+                            r12 = r13.bind(r15)(r12);
+                            r13 = _env_r14_slot0;
+       
+======== at 152142796
+0 = undefined;
+                        return r0;
+                    }
+                };
+                var _closure1_slot9 = r1;
+                r10 = function(a0) { // Original name: rowTraits, environment: r6
+                    _fun99358: for(var _fun99358_ip = 0; ; ) switch(_fun99358_ip) {
+case 0:
+                        r10 = a0;
+                        r8 = _closure0_slot0;
+                        r7 = _closure0_slot2;
+                        r4 = r7[r15];
+                        r1 = undefined;
+                        r9 = r8.bind(r1)(r4);
+                        r6 = r9.shouldAnimateSticker;
+                        r4 = _closure1_slot8;
+                        r12 = r10.id;
+                        r13 = _closure1_slot4;
+                        r0 = null;
+                        r2 = r13 == r0;
+                        r11 = undefined;
+                        if(r2) { _fun99358_ip = 63; continue _fun99358 }
+case 58:
+                        r11 = r13.id;
+case 63:
+                        r2 = r12 === r11;
+                        r6 = r6.bind(r9)(r4, r2);
+                        r4 = _closure1_slot1;
+                        if(r4) { _fun99358_ip = 88; continue _fun99358 }
+case 80:
+                        r9 = _closure1_slot6;
+                        r4 = r0 == r9;
+case 88:
+                        if(r4) { _fun99358_ip = 130; continue _fun99358 }
+case 91:
+                        r7 = r7[r16];
+                        r9 = r8.bind(r1)(r7);
+                        r8 = r9.isSendableSticker;
+                        r7 = _closure0_slot4;
+                        r3 = r7.getCurrentUser;
+                        r7 = r3.bind(r7)();
+                        r3 = _closure1_slot6;
+                        r4 = r8.bind(r9)(r10, r7, r3);
+case 130:
+                        r3 = {'isAnimated': null, 'isOpaque': null, 'isDisabled': null, 'isLocked': null};
+                        r3[0] = r6;
+                        r3[1] = r4;
+                        r5 = _closure1_slot2;
+                        r0 = r0 == r5;
+                        r3[2] = r0;
+                        r0 = !r4;
+                        r3[3] = r0;
+                        return r3;
+                    }
+                };
+                r1 = _closure0_slot10;
+                r7 = r1.bind(r5)();
+                _closure1_slot7 = r7;
+                r4 = _closure0_slot0;
+                r1 = _closure0_slot2;
+                r3 = r1[r12];
+                r3 = r4.bind(r5)(r3);
+                r4 = r3.AnimateStickers;
+                r3 = r4.useSetting;
+                r3 = r3.bind(r4)();
+                _closure1_slot8 = r3;
+                r8 = new Array(0);
+                r4 = 0;
+                if(r0) { _fun56144_ip = 317; continue _fun56144 }
+case 231:
+                _closure1_slot10 = r8;
+                r13 = function() { // Original name: _loop, environment: r6
+                    _fun99359: for(var _fun99359_ip = 0; ; ) switch(_fun99359_ip) {
+case 0:
+                        r4 = _closure1_slot0;
+                        r3 = _closure1_slot11;
+                        r4 = r4[r3];
+                        var _closure2_slot0 = r4;
+                        r1 = undefined;
+                        if(!(r1 !== r4)) { _fun99359_ip = 382; continue _fun99359 }
+case 31:
+                        r8 = _closure0_slot0;
+                        r11 = _closure0_slot2;
+                        r5 = r11[r15];
+                        r7 = r8.bind(r1)(r5);
+                        r6 = r7.shouldAnimateSticker;
+                        r5 = _closure1_slot8;
+                        r14 = r4.id;
+                        r16 = _closure1_slot4;
+                        r12 = null;
+                        r2 = r16 == r12;
+                        r10 = undefined;
+                        if(r2) { _fun99359_ip = 86; continue _fun99359 }
+case 81:
+                        r10 = r16.id;
+case 86:
+                        r2 = r14 === r10;
+                        r17 = r6.bind(r7)(r5, r2);
+                        r14 = _closure1_slot1;
+                        if(r14) { _fun99359_ip = 111; continue _fun99359 }
+case 103:
+                        r5 = _closure1_slot6;
+                        r14 = r12 == r5;
+case 111:
+                        if(r14) { _fun99359_ip = 153; continue _fun99359 }
+case 114:
+                        r5 = r11[r16];
+                        r10 = r8.bind(r1)(r5);
+                        r7 = r10.isSendableSticker;
+                        r6 = _closure0_slot4;
+                        r5 = r6.getCurrentUser;
+                        r6 = r5.bind(r6)();
+                        r5 = _closure1_slot6;
+                        r14 = r7.bind(r10)(r4, r6, r5);
+case 153:
+                        r5 = _closure1_slot2;
+                        r2 = r12 == r5;
+                        r18 = !r14;
+                        r6 = _closure1_slot10;
+                        r5 = r6.push;
+                        r10 = _closure0_slot9;
+                        r7 = r11[r21];
+                        r7 = r8.bind(r1)(r7);
+                        r8 = r7.PressableOpacity;
+                        r7 = {'accessibilityRole': 'button', 'accessibilityLabel': null, 'style': null, 'disabled': null, 'onPress': null, 'onLongPress': null, 'children': null};
+                        r16 = r4.name;
+                        r7[1] = r16;
+                        r19 = _closure1_slot7;
+                        r20 = r19.stickerImage;
+                        r16 = new Array(2);
+                        r16[0] = r20;
+                        if(r14) { _fun99359_ip = 238; continue _fun99359 }
+case 232:
+                        r18 = r19.disabledOverlay;
+case 238:
+                        r16[1] = r18;
+                        r7[2] = r16;
+                        r7[3] = r2;
+                        r16 = function() { // Original name: onPress, environment: r15
+                            _fun127280: for(var _fun127280_ip = 0; ; ) switch(_fun127280_ip) {
+case 0:
+                                r3 = _closure2_slot0;
+                                r6 = _closure1_slot0;
+                                r4 = _closure1_slot2;
+                                r5 = r4[r13];
+                                r0 = undefined;
+                                r6 = r6.bind(r0)(r5);
+                                r5 = r6.triggerHapticFeedback;
+                                r7 = _closure1_slot1;
+                                r4 = r4[r14];
+                                r4 = r7.bind(r0)(r4);
+                        
+======== at 152145708
+fun99359_ip = 0; ; ) switch(_fun99359_ip) {
+case 0:
+                        r4 = _closure1_slot0;
+                        r3 = _closure1_slot11;
+                        r4 = r4[r3];
+                        var _closure2_slot0 = r4;
+                        r1 = undefined;
+                        if(!(r1 !== r4)) { _fun99359_ip = 382; continue _fun99359 }
+case 31:
+                        r8 = _closure0_slot0;
+                        r11 = _closure0_slot2;
+                        r5 = r11[r15];
+                        r7 = r8.bind(r1)(r5);
+                        r6 = r7.shouldAnimateSticker;
+                        r5 = _closure1_slot8;
+                        r14 = r4.id;
+                        r16 = _closure1_slot4;
+                        r12 = null;
+                        r2 = r16 == r12;
+                        r10 = undefined;
+                        if(r2) { _fun99359_ip = 86; continue _fun99359 }
+case 81:
+                        r10 = r16.id;
+case 86:
+                        r2 = r14 === r10;
+                        r17 = r6.bind(r7)(r5, r2);
+                        r14 = _closure1_slot1;
+                        if(r14) { _fun99359_ip = 111; continue _fun99359 }
+case 103:
+                        r5 = _closure1_slot6;
+                        r14 = r12 == r5;
+case 111:
+                        if(r14) { _fun99359_ip = 153; continue _fun99359 }
+case 114:
+                        r5 = r11[r16];
+                        r10 = r8.bind(r1)(r5);
+                        r7 = r10.isSendableSticker;
+                        r6 = _closure0_slot4;
+                        r5 = r6.getCurrentUser;
+                        r6 = r5.bind(r6)();
+                        r5 = _closure1_slot6;
+                        r14 = r7.bind(r10)(r4, r6, r5);
+case 153:
+                        r5 = _closure1_slot2;
+                        r2 = r12 == r5;
+                        r18 = !r14;
+                        r6 = _closure1_slot10;
+                        r5 = r6.push;
+                        r10 = _closure0_slot9;
+                        r7 = r11[r21];
+                        r7 = r8.bind(r1)(r7);
+                        r8 = r7.PressableOpacity;
+                        r7 = {'accessibilityRole': 'button', 'accessibilityLabel': null, 'style': null, 'disabled': null, 'onPress': null, 'onLongPress': null, 'children': null};
+                        r16 = r4.name;
+                        r7[1] = r16;
+                        r19 = _closure1_slot7;
+                        r20 = r19.stickerImage;
+                        r16 = new Array(2);
+                        r16[0] = r20;
+                        if(r14) { _fun99359_ip = 238; continue _fun99359 }
+case 232:
+                        r18 = r19.disabledOverlay;
+case 238:
+                        r16[1] = r18;
+                        r7[2] = r16;
+                        r7[3] = r2;
+                        r16 = function() { // Original name: onPress, environment: r15
+                            _fun127280: for(var _fun127280_ip = 0; ; ) switch(_fun127280_ip) {
+case 0:
+                                r3 = _closure2_slot0;
+                                r6 = _closure1_slot0;
+                                r4 = _closure1_slot2;
+                                r5 = r4[r13];
+                                r0 = undefined;
+                                r6 = r6.bind(r0)(r5);
+                                r5 = r6.triggerHapticFeedback;
+                                r7 = _closure1_slot1;
+                                r4 = r4[r14];
+                                r4 = r7.bind(r0)(r4);
+                                r4 = r4.IMPACT_LIGHT;
+                                r4 = r5.bind(r6)(r4);
+                                r2 = _closure1_slot2;
+                                r1 = null;
+                                if(!(r2 != r1)) { _fun127280_ip = 78; continue _fun127280 }
+case 73:
+                                r2 = r2.bind(r0)(r3);
+case 78:
+                                return r0;
+                            }
+                        };
+                        r7[4] = r16;
+                        r15 = function() { // Original name: onLongPress, environment: r15
+                            r3 = _closure1_slot9;
+                            r2 = _closure2_slot0;
+                            r0 = 0;
+                            r1 = r3.bind(r0)(r2);
+                            return r1;
+                        };
+                        r7[5] = r15;
+                        r16 = _closure0_slot8;
+                        r15 = _closure0_slot1;
+                        r11 = r11[r18];
+                        r15 = r15.bind(r1)(r11);
+                        r11 = {'sticker': null, 'size': null, 'animated': null, 'opaque': null};
+                        r11[0] = r4;
+                        r18 = _closure0_slot6;
+                        r11[1] = r18;
+                        r11[2] = r17;
+                        r11[3] = r14;
+                        r15 = r16.bind(r1)(r15, r11, r3);
+                        r11 = new Array(2);
+                        r11[0] = r15;
+                        r12 = null;
+                        if(r14) { _fun99359_ip = 355; continue _fun99359 }
+case 339:
+                        r15 = _closure0_slot8;
+                        r14 = _closure0_slot11;
+                        r13 = {};
+                        r12 = r15.bind(r1)(r14, r13);
+case 355:
+                        r11[1] = r12;
+                        r7[6] = r11;
+                        r4 = r4.id;
+                        r4 = r10.bind(r1)(r8, r7, r4);
+                        r4 = r5.bind(r6)(r4);
+                        return r1;
+case 382:
+                        r6 = _closure1_slot10;
+                        r5 = r6.push;
+                        r8 = _closure0_slot8;
+                        r7 = _closure0_slot3;
+                        r4 = {'style': null};
+                        r9 = _closure1_slot7;
+                        r9 = r9.stickerImage;
+                        r4[0] = r9;
+                        r4 = r8.bind(r1)(r7, r4, r3);
+                        r4 = r5.bind(r6)(r4);
+                        r0 = 1;
+                        return r0;
+                    }
+                };
+                _closure1_slot11 = r4;
+                r14 = r4 < r11;
+                r3 = 1;
+                r0 = 0;
+                if(!r14) { _fun56144_ip = 277; continue _fun56144 }
+case 258:
+                r14 = r13.bind(r4)();
+                r14 = r0 + r3;
+                _closure1_slot11 = r

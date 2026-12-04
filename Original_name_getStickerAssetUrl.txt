@@ -1,0 +1,201 @@
+1 hits
+
+======== at 149823384
+460:
+                r16 = r10[r10];
+                r15 = r17.bind(r2)(r16);
+case 469:
+                r4[3] = r15;
+                r15 = {'uri': null};
+                r15[0] = r14;
+                r4[4] = r15;
+                r4[6] = r8;
+                r4 = r7.bind(r2)(r6, r4);
+                _fun55699_ip = 605; continue _fun55699;
+case 499:
+                r7 = _closure0_slot5;
+                r6 = _closure0_slot1;
+                r5 = r10[r7];
+                r6 = r6.bind(r2)(r5);
+                r5 = {'url': null, 'asset': null, 'width': null, 'height': null, 'opacity': null, 'renderMode': null, 'accessibilityLabel': null};
+                r5[0] = r14;
+                r13 = r13.id;
+                if(!(r13 == r3)) { _fun55699_ip = 543; continue _fun55699 }
+case 539:
+                r13 = '';
+case 543:
+                r5[1] = r13;
+                r5[2] = r12;
+                r5[3] = r12;
+                r5[4] = r0;
+                r10 = r10[r7];
+                r10 = r11.bind(r2)(r10);
+                r10 = r10.NativeLottieRenderMode;
+                if(r9) { _fun55699_ip = 585; continue _fun55699 }
+case 577:
+                r9 = r10.STILL;
+                _fun55699_ip = 591; continue _fun55699;
+case 585:
+                r9 = r10.LOOP;
+case 591:
+                r5[5] = r9;
+                r5[6] = r8;
+                r4 = r7.bind(r2)(r6, r5);
+case 605:
+                return r4;
+            }
+        };
+        r2['default'] = r3;
+        r1 = function(a0, a1, a2) { // Original name: getStickerAssetUrl, environment: r1
+            _fun55698: for(var _fun55698_ip = 0; ; ) switch(_fun55698_ip) {
+case 0:
+                r5 = a0;
+                r6 = r5.format_type;
+                r4 = _closure0_slot0;
+                r3 = _closure0_slot2;
+                r2 = r3[r4];
+                r0 = undefined;
+                r2 = r4.bind(r0)(r2);
+                r2 = r2.StickerFormat;
+                r2 = r2.LOTTIE;
+                if(!(r6 !== r2)) { _fun55698_ip = 190; continue _fun55698 }
+case 50:
+                r9 = a1;
+                r10 = a2;
+                r6 = r5.format_type;
+                r2 = r3[r4];
+                r2 = r4.bind(r0)(r2);
+                r2 = r2.StickerFormat;
+                r2 = r2.APNG;
+                if(!(r6 !== r2)) { _fun55698_ip = 146; continue _fun55698 }
+case 87:
+                r2 = r3[r5];
+                r7 = r4.bind(r0)(r2);
+                r6 = r7.getStickerAssetUrl;
+                r2 = {'isPreview': null, 'size': null};
+                r1 = !r10;
+                r2[0] = r1;
+                r11 = _closure0_slot3;
+                r8 = r11.getPixelSizeForLayoutSize;
+                r8 = r8.bind(r11)(r9);
+                r2[1] = r8;
+                r2 = r6.bind(r7)(r5, r2);
+                _fun55698_ip = 188; continue _fun55698;
+case 146:
+                r6 = r3[r5];
+                r8 = r4.bind(r0)(r6);
+                r7 = r8.getStickerAssetUrl;
+                r6 = {'isPreview': null, 'size': null};
+                r1 = !r10;
+                r6[0] = r1;
+                r6[1] = r9;
+                r2 = r7.bind(r8)(r5, r6);
+case 188:
+                _fun55698_ip = 210; continue _fun55698;
+case 190:
+                r3 = r3[r5];
+                r4 = r4.bind(r0)(r3);
+                r3 = r4.getStickerAssetUrl;
+                r2 = r3.bind(r4)(r5);
+case 210:
+                r0 = null;
+                if(!(r2 == r0)) { _fun55698_ip = 220; continue _fun55698 }
+case 216:
+                r2 = '';
+case 220:
+                return r2;
+            }
+        };
+        r2['getStickerAssetUrl'] = r1;
+        return r0;
+    };
+    r8 = r10.bind(r5)(r8, r0, r9);
+    r10 = r7.__d;
+    r0 = 11171;
+    r9 = [19, 17, 21, 4913, 575, 1112, 5646, 6391, 11165, 10348, 11128, 2];
+    r8 = function(a0, a1, a2, a3, a4, a5, a6) {
+        r4 = a1;
+        var _closure0_slot0 = r4;
+        r11 = a2;
+        var _closure0_slot1 = r11;
+        r2 = a5;
+        r3 = a6;
+        var _closure0_slot2 = r3;
+        r5 = global;
+        r8 = r5.Object;
+        r7 = r8.defineProperty;
+        r6 = '__esModule';
+        r5 = {'value': true};
+        r5 = r7.bind(r8)(r2, r6, r5);
+        r6 = r3[r0];
+        r0 = undefined;
+        r5 = a3;
+        r6 = r5.bind(r0)(r6);
+        var _closure0_slot3 = r6;
+        r5 = r3[r1];
+        r5 = r4.bind(r0)(r5);
+        r5 = r5.View;
+        var _closure0_slot4 = r5;
+        r5 = r3[r2];
+        r5 = r4.bind(r0)(r5);
+        r5 = r5.jsx;
+        var _closure0_slot5 = r5;
+        r5 = r3[r3];
+        r8 = r4.bind(r0)(r5);
+        r7 = r8.createStyles;
+        r5 = {'iconContainer': null};
+        r9 = {'width': 40, 'height': 40, 'backgroundColor': null, 'display': 'flex', 'justifyContent': 'center', 'alignItems': 'center', 'borderRadius': null};
+        r10 = r3[r4];
+        r10 = r11.bind(r0)(r10);
+        r10 = r10.colors;
+        r10 = r10.BACKGROUND_MOD_SUBTLE;
+        r9[2] = r10;
+        r10 = r3[r4];
+        r10 = r11.bind(r0)(r10);
+        r10 = r10.radii;
+        r10 = r10.md;
+        r9[6] = r10;
+        r5[0] = r9;
+        r5 = r7.bind(r8)(r5);
+        var _closure0_slot6 = r5;
+        r5 = r6.memo;
+        r1 = function(a0) { // Original name: MessageFailedToSendNotification, environment: r1
+            r2 = a0;
+            r4 = r2.notification;
+            r0 = undefined;
+            var _closure1_slot0 = r0;
+            var _closure1_slot1 = r0;
+            r2 = _closure0_slot6;
+            r10 = r2.bind(r0)();
+            r6 = {'type': 'simple', 'text': null};
+            r12 = _closure0_slot0;
+            r9 = _closure0_slot2;
+            r2 = r9[r5];
+            r2 = r12.bind(r0)(r2);
+            r5 = r2.intl;
+            r3 = r5.string;
+            r2 = r9[r5];
+            r2 = r12.bind(r0)(r2);
+            r2 = r2.t;
+            r2 = r2.Q0x94X;
+            r2 = r3.bind(r5)(r2);
+            r6[1] = r2;
+            r8 = r4.channelId;
+            _closure1_slot0 = r8;
+            r7 = r4.messageId;
+            _closure1_slot1 = r7;
+            r5 = _closure0_slot3;
+            r3 = r5.useCallback;
+            r2 = new Array(2);
+            r2[0] = r8;
+            r2[1] = r7;
+            r1 = function() { // Environment: r1
+                r7 = _closure0_slot0;
+                r6 = _closure0_slot2;
+                r2 = r6[r6];
+                r0 = undefined;
+                r5 = r7.bind(r0)(r2);
+                r4 = r5.transitionToMessage;
+                r3 = _closure1_slot0;
+                r2 = _closure1_slot1;
+            

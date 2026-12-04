@@ -1,0 +1,180 @@
+1 hits
+
+======== at 96874589
+       r4 = '\n';
+                r3 = '';
+                r1 = r5.bind(r3)(r7, r4, r6);
+case 70:
+                r5 = a0;
+                r7 = a2;
+                r6 = a3;
+                r4 = _closure0_slot56;
+                r3 = r4._sendMessage;
+                r2 = {'content': null, 'tts': false, 'validNonShortcutEmojis': null, 'invalidEmojis': null};
+                r2[0] = r1;
+                r1 = new Array(0);
+                r2[2] = r1;
+                r1 = new Array(0);
+                r2[3] = r1;
+                r1 = {'location': null, 'inviteAnalyticsMetadata': null};
+                r1[0] = r7;
+                r1[1] = r6;
+                r1 = r3.bind(r4)(r5, r2, r1);
+                return r1;
+            }
+        };
+        r2[22] = r8;
+        r8 = function(a0, a1, a2, a3) { // Original name: sendActivityBookmark, environment: r6
+            r4 = _closure0_slot56;
+            r3 = r4._sendMessage;
+            r2 = {'content': null, 'tts': false, 'validNonShortcutEmojis': null, 'invalidEmojis': null};
+            r0 = a1;
+            r2[0] = r0;
+            r0 = new Array(0);
+            r2[2] = r0;
+            r0 = new Array(0);
+            r2[3] = r0;
+            r1 = {'location': null, 'inviteAnalyticsMetadata': null};
+            r0 = a2;
+            r1[0] = r0;
+            r0 = a3;
+            r1[1] = r0;
+            r0 = a0;
+            r0 = r3.bind(r4)(r0, r2, r1);
+            return r0;
+        };
+        r2[23] = r8;
+        r8 = function(a0, a1) { // Original name: sendStickers, environment: r6
+            _fun45462: for(var _fun45462_ip = 0; ; ) switch(_fun45462_ip) {
+case 0:
+                r3 = arguments[2];
+                r0 = undefined;
+                if(!(r3 === r0)) { _fun45462_ip = 13; continue _fun45462 }
+case 9:
+                r3 = '';
+case 13:
+                r2 = arguments[4];
+                if(!(r2 === r0)) { _fun45462_ip = 22; continue _fun45462 }
+case 20:
+                r2 = false;
+case 22:
+                if(!(typeof r3 !== 'boolean')) { _fun45462_ip = 68; continue _fun45462 }
+case 30:
+                r1 = {};
+                r10 = r1;
+                r9 = r3;
+                r4 = copyDataProperties(r11, r10);
+                r4 = r3.tts;
+                r0 = null;
+                if(!(r4 == r0)) { _fun45462_ip = 57; continue _fun45462 }
+case 54:
+                r4 = r2;
+case 57:
+                r1['tts'] = r4;
+                r5 = r1;
+                _fun45462_ip = 105; continue _fun45462;
+case 68:
+                r1 = {'content': null, 'invalidEmojis': null, 'validNonShortcutEmojis': null, 'tts': null};
+                r1[0] = r3;
+                r3 = new Array(0);
+                r1[1] = r3;
+                r3 = new Array(0);
+                r1[2] = r3;
+                r1[3] = r2;
+                r5 = r1;
+case 105:
+                r4 = a0;
+                r6 = a1;
+                r9 = arguments[3];
+                r3 = _closure0_slot56;
+                r2 = r3._sendMessage;
+                r1 = {};
+                r10 = r1;
+                r7 = copyDataProperties(r11, r10);
+                r1['stickerIds'] = r6;
+                r1 = r2.bind(r3)(r4, r5, r1);
+                return r1;
+            }
+        };
+        r2[24] = r8;
+        r8 = function(a0, a1) { // Original name: sendGreetMessage, environment: r6
+            _fun45463: for(var _fun45463_ip = 0; ; ) switch(_fun45463_ip) {
+case 0:
+                r13 = a0;
+                var _closure1_slot0 = r13;
+                r12 = a1;
+                var _closure1_slot1 = r12;
+                r2 = arguments[2];
+                r0 = undefined;
+                if(!(r2 === r0)) { _fun45463_ip = 28; continue _fun45463 }
+case 26:
+                r2 = {};
+case 28:
+                r9 = r2.messageReference;
+                r10 = r2.allowedMentions;
+                r7 = _closure0_slot0;
+                r5 = _closure0_slot3;
+                r2 = r5[r52];
+                r2 = r7.bind(r0)(r2);
+                r4 = r2.HTTP;
+                r3 = r4.post;
+                r2 = {'url': null, 'body': null, 'oldFormErrors': true, 'rejectWithError': null, 'context': null};
+                r11 = _closure0_slot29;
+                r8 = r11.MESSAGES_GREET;
+                r8 = r8.bind(r11)(r13);
+                r2[0] = r8;
+                r8 = {'sticker_ids': null, 'allowed_mentions': null, 'message_reference': null};
+                r11 = new Array(1);
+                r11[0] = r12;
+                r8[0] = r11;
+                r8[1] = r10;
+                r8[2] = r9;
+                r2[1] = r8;
+                r5 = r5[r52];
+                r7 = r7.bind(r0)(r5);
+                r5 = r7.rejectWithMigratedError;
+                r5 = r5.bind(r7)();
+                r2[3] = r5;
+                r5 = {'location': null};
+                r6 = _closure0_slot48;
+                r6 = r6.GREET;
+                r5[0] = r6;
+                r2[4] = r5;
+                r4 = r3.bind(r4)(r2);
+                r3 = r4.then;
+                r2 = function(a0) { // Environment: r1
+                    _fun92676: for(var _fun92676_ip = 0; ; ) switch(_fun92676_ip) {
+case 0:
+                        r2 = a0;
+                        r7 = _closure0_slot50;
+                        r5 = r7.log;
+                        r4 = 'Failed to send greeting';
+                        r4 = r5.bind(r7)(r4);
+                        r4 = r2.status;
+                        r0 = 429;
+                        if(!(r0 !== r4)) { _fun92676_ip = 75; continue _fun92676 }
+case 45:
+                        r8 = _closure0_slot56;
+                        r7 = r8.sendClydeError;
+                        r5 = _closure1_slot0;
+                        r4 = r2.body;
+                        r4 = r4.code;
+                        r4 = r7.bind(r8)(r5, r4);
+case 75:
+                        r4 = _closure0_slot1;
+                        r3 = _closure0_slot3;
+                        r3 = r3[r47];
+                        r1 = undefined;
+                        r5 = r4.bind(r1)(r3);
+                        r4 = r5.dispatch;
+                        r3 = {'type': 'MESSAGE_SEND_FAILED', 'messageId': null, 'channelId': null};
+                        r7 = r2.body;
+                        r7 = r7.id;
+                        r3[1] = r7;
+                        r6 = _closure1_slot0;
+                        r3[2] = r6;
+                        r3 = r4.bind(r5)(r3);
+                        throw r2;
+                    }
+                };
+                r1 = function(a0) { // Environmen
