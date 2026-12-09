@@ -11,6 +11,8 @@ import io.github.deltacord.xposed.api.HostScope
 import io.github.deltacord.xposed.tweaks.*
 import io.github.deltacord.xposed.tweaks.bridge.nativeSound
 import io.github.deltacord.xposed.tweaks.bridge.micJukebox
+import io.github.deltacord.xposed.tweaks.bridge.accountVault
+import io.github.deltacord.xposed.tweaks.bridge.screenFade
 import io.github.deltacord.xposed.tweaks.bridge.nativeFilePicker
 import io.github.deltacord.xposed.tweaks.bridge.nativeImage
 import io.github.deltacord.xposed.tweaks.bridge.nativeCropper
@@ -67,6 +69,8 @@ class Main : IXposedHookLoadPackage, IXposedHookZygoteInit {
         additionalBridgeMethods,
         nativeSound,
         micJukebox,
+        accountVault,
+        screenFade,
         nativeFilePicker,
         nativeImage,
         nativeCropper,
