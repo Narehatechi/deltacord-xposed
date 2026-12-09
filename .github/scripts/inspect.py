@@ -1,12 +1,15 @@
 import re, sys
 src = open(sys.argv[1], encoding="utf-8", errors="replace").read()
 out = sys.argv[2]
-def dump(name, needle, before, after, limit=4):
-    hits = [m.start() for m in re.finditer(re.escape(needle), src)][:limit]
-    with open(f"{out}/{name}.txt", "w") as f:
-        f.write(f"{len(re.findall(re.escape(needle), src))} hits total\n")
-        for h in hits:
-            f.write("\n======== at %d\n" % h)
-            f.write(src[max(0, h - before): h + after])
-for n in ["Original name: NativeStackNavigator", "createNativeStackNavigator", "Original name: StackNavigator", "createStackNavigator", "CardStyleInterpolators", "animationDuration", "slide_from_right", "Original name: createNavigatorFactory", "Original name: useNavigationBuilder"]:
-    dump(re.sub(r"\W+", "_", n), n, 1500, 4000)
+with open(f"{out}/messages.txt", "w") as f:
+    for m in list(re.finditer(r"Original name: MessagesConnected", src))[:3]:
+        h = m.start()
+        # The file path Metro records for the module, near the function.
+        window = src[max(0, h - 60000): h + 60000]
+        paths = sorted(set(re.findall(r"'([\w/.-]*Messages[\w/.-]*\.tsx?)'", window)))
+        f.write(f"======== at {h}\npaths near: {paths}\n")
+        f.write(src[max(0, h - 800): h + 7000])
+    f.write("\n\nALL paths with messages/native: " + str(sorted(set(re.findall(r"'(modules/messages/native/[\w/.-]+)'", src)))[:80]))
+    for m in list(re.finditer(r"HACK_fixModalInteraction", src))[:6]:
+        f.write("\n======== HACK at %d\n" % m.start())
+        f.write(src[max(0, m.start() - 1500): m.start() + 600])
