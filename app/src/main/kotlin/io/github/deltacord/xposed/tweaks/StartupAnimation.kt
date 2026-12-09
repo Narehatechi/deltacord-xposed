@@ -412,9 +412,15 @@ private object StartupAnimation {
                 root.requestLayout()
             }
         }, 3_000)
+        // Smooth exit (Deltacord > Animations): the animation eases away while growing slightly,
+        // so Discord seems to come forward out of it. Otherwise a plain fade.
+        val smooth = !force && runCatching {
+            org.json.JSONObject(File(dataDir, "${DeltacordConstants.FILES_DIR}/animations.json").readText()).optBoolean("startup", true)
+        }.getOrDefault(true)
         animation.animate()
             .alpha(0f)
-            .setDuration(if (force) 200 else 450)
+            .apply { if (smooth) scaleX(1.06f).scaleY(1.06f).setInterpolator(android.view.animation.DecelerateInterpolator(1.6f)) }
+            .setDuration(if (force) 200 else if (smooth) 620 else 450)
             .setListener(object : AnimatorListenerAdapter() {
                 override fun onAnimationEnd(a: Animator) {
                     (animation.parent as? ViewGroup)?.removeView(animation)
