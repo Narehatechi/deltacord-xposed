@@ -13,7 +13,7 @@ jobs:
       - name: Download Discord
         run: |
           for mirror in https://tracker.vendetta.rocks https://tracker.vd.nexpid.xyz https://proxy.vd.ushie.dev; do
-            curl -fsSL --retry 3 --max-time 400 -o base.apk "$mirror/tracker/download/356011/base" && break
+            curl -fsSL --retry 3 --max-time 400 -o base.apk "$mirror/tracker/download/357013/base" && break
           done
           unzip -o -q base.apk assets/index.android.bundle -d d
       - name: Decompile
