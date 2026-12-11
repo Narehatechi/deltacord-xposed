@@ -134,6 +134,18 @@ internal class PluginDependencyGraph(private val manifests: Map<String, PluginMa
             }
         }
 
+        // A plugin dropped early only saw the dependencies that had failed by then. Now that every
+        // drop is known, each one lists all of its failed required dependencies, whatever order
+        // the plugins were read in.
+        for (id in dropped.keys.toList()) {
+            val manifest = manifests[id] ?: continue
+            val problems = manifest.dependencies.mapNotNull { (depId, dep) ->
+                if (dep.optional) return@mapNotNull null
+                problemOf(depId, dep, if (depId in dropped) null else manifests[depId]?.version)
+            }
+            if (problems.isNotEmpty()) dropped[id] = problems
+        }
+
         val remaining = manifests.keys.filterTo(mutableSetOf()) { it !in dropped }
         val ordered = mutableListOf<String>()
         val cycles = mutableSetOf<String>()
