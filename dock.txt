@@ -1,0 +1,811 @@
+ActivitiesButton 1
+ActivityButton 1
+AudioRouteButton 3
+BaseLeaveActivityButton 1
+CameraButton 1
+CustomActivityButton 1
+DisconnectCallButton 1
+DisconnectCancelButton 1
+DisconnectRemoteButton 1
+DisconnectStageButton 1
+DisconnectStreamButton 1
+DockHangUpButton 1
+DockMuteButton 1
+DockSoundboardButton 1
+FamilyCenterActivityBannerButton 1
+InviteActivityButton 1
+JoinActivityButton 1
+JoinGameActivityButton 1
+JoinMutedButton 1
+LeaveActivitiesButton 1
+LeaveActivityButton 3
+MinimizeActivityButton 1
+MusicMuteButton 3
+MuteAppButton 1
+MuteButton 1
+OverlayMuteButton 1
+QuestActivityButton 1
+QuestActivityButtonInner 1
+QuestActivityButtonTsx1 1
+QuestActivityButtonTsx2 1
+ReportStreamIssueButton 1
+ScreenshareButton 4
+ScreenshareButtonInner 1
+ShareActivityLogsButton 2
+ShareLogsButton 1
+SoundboardButton 2
+StreamButton 1
+UserProfileEffectEditButton 1
+VideoButton 2
+VideoButtonRive 1
+VideoQuestModalCloseButton 1
+VideoQuestPlayerControlButton 1
+VoicePanelDisconnectCancelButtonTsx1 1
+VoicePanelDisconnectCancelButtonTsx2 1
+WatchActivityButton 1
+shouldShowStageMusicMuteButton 1
+trackMediaViewerShareButtonTapped 1
+useLaunchingActivityButtonState 1
+useShowStageMusicMuteButton 1
+
+
+======== Original name: ChannelCallActionBar
+Original name: ChannelCallActionBar, environment: r5
+            _fun52888: for(var _fun52888_ip = 0; ; ) switch(_fun52888_ip) {
+case 0:
+                r2 = a0;
+                r10 = r2.channel;
+                r11 = r2.shouldShowConnectingScreen;
+                r0 = undefined;
+                if(!(r11 === r0)) { _fun52888_ip = 24; continue _fun52888 }
+case 22:
+                r11 = false;
+case 24:
+                r2 = _closure0_slot18;
+                r5 = r2.bind(r0)();
+                r4 = _closure0_slot1;
+                r8 = _closure0_slot3;
+                r2 = r8[r33];
+                r2 = r4.bind(r0)(r2);
+                r13 = r2.bind(r0)();
+                r3 = _closure0_slot26;
+                r2 = {'channel': null};
+                r2[0] = r10;
+                r20 = r3.bind(r0)(r2);
+                r3 = _closure0_slot28;
+                r2 = {'channel': null};
+                r2[0] = r10;
+                r3 = r3.bind(r0)(r2);
+                r15 = _closure0_slot27;
+                r2 = r15.END_STREAM;
+                r2 = r3[r2];
+                if(r2) { _fun52888_ip = 161; continue _fun52888 }
+case 111:
+                r2 = r15.END_REMOTE;
+                r2 = r3[r2];
+                if(r2) { _fun52888_ip = 153; continue _fun52888 }
+case 124:
+                r2 = r15.END_ACTIVITY;
+                r2 = r3[r2];
+                if(r2) { _fun52888_ip = 145; continue _fun52888 }
+case 137:
+                r17 = r15.END_CALL;
+                _fun52888_ip = 151; continue _fun52888;
+case 145:
+                r17 = r15.END_ACTIVITY;
+case 151:
+                _fun52888_ip = 159; continue _fun52888;
+case 153:
+                r17 = r15.END_REMOTE;
+case 159:
+                _fun52888_ip = 167; continue _fun52888;
+case 161:
+                r17 = r15.END_STREAM;
+case 167:
+                r2 = r8[r35];
+                r3 = r4.bind(r0)(r2);
+                r2 = r8[r36];
+                r2 = r4.bind(r0)(r2);
+                r2 = r2.CHANNEL_CALL_ACTION_BAR;
+                r2 = r3.bind(r0)(r2);
+                r6 = r2.analyticsLocations;
+                r9 = _closure0_slot0;
+                r2 = r8[r37];
+                r4 = r9.bind(r0)(r2);
+                r3 = r4.useIsFiveButtonLayout;
+                r2 = r10.id;
+                r16 = r3.bind(r4)(r2);
+                r4 = _closure0_slot15;
+                r2 = r8[r35];
+                r2 = r9.bind(r0)(r2);
+                r3 = r2.AnalyticsLocationProvider;
+                r2 = {'value': null, 'children': null};
+                r2[0] = r6;
+                r6 = _closure0_slot5;
+                if(r16) { _fun52888_ip = 277; continue _fun52888 }
+case 270:
+                r12 = r5.container;
+                _fun52888_ip = 285; continue _fun52888;
+case 277:
+                r12 = r5.containerForFiveButtonLayout;
+case 285:
+                r5 = {'pointerEvents': 'box-none', 'style': null, 'children': null};
+                r5[1] = r12;
+                if(r11) { _fun52888_ip = 693; continue _fun52888 }
+case 305:
+                r12 = _closure0_slot17;
+                r11 = _closure0_slot16;
+                r18 = null;
+                if(r13) { _fun52888_ip = 346; continue _fun52888 }
+case 318:
+                r19 = _closure0_slot19;
+                r13 = {'channel': null, 'isSmallSize': null};
+                r13[0] = r10;
+                r13[1] = r16;
+                r18 = r4.bind(r0)(r19, r13);
+case 346:
+                r13 = new Array(4);
+                r13[0] = r18;
+                r18 = _closure0_slot25;
+                r19 = r18.AUDIO_ROUTE;
+                if(!(r19 !== r20)) { _fun52888_ip = 428; continue _fun52888 }
+case 368:
+                r19 = r18.SCREEN_SHARE_START;
+                if(!(r19 !== r20)) { _fun52888_ip = 398; continue _fun52888 }
+case 378:
+                r19 = r18.SCREEN_SHARE_END;
+                if(!(r19 !== r20)) { _fun52888_ip = 398; continue _fun52888 }
+case 388:
+                r18 = r18.NONE;
+                r18 = null;
+                _fun52888_ip = 456; continue _fun52888;
+case 398:
+                r20 = _closure0_slot20;
+                r19 = {'channel': null, 'isSmallSize': null};
+                r19[0] = r10;
+                r19[1] = r16;
+                r18 = r4.bind(r0)(r20, r19);
+                _fun52888_ip = 456; continue _fun52888;
+case 428:
+                r20 = _closure0_slot21;
+                r19 = {'isSmallSize': null, 'channel': null};
+                r19[0] = r16;
+                r19[1] = r10;
+                r18 = r4.bind(r0)(r20, r19);
+case 456:
+                r13[1] = r18;
+                r18 = r8[r39];
+                r18 = r9.bind(r0)(r18);
+                r19 = r18.ChannelCallMicButton;
+                r18 = {'channel': null, 'isSmallSize': null};
+                r18[0] = r10;
+                r18[1] = r16;
+                r18 = r4.bind(r0)(r19, r18);
+                r13[2] = r18;
+                r18 = r15.END_REMOTE;
+                if(!(r18 !== r17)) { _fun52888_ip = 630; continue _fun52888 }
+case 513:
+                r18 = r15.END_STREAM;
+                if(!(r18 !== r17)) { _fun52888_ip = 600; continue _fun52888 }
+case 523:
+                r18 = r15.END_ACTIVITY;
+                if(!(r18 !== r17)) { _fun52888_ip = 578; continue _fun52888 }
+case 533:
+                r15 = r15.END_CALL;
+                r14 = null;
+                if(!(r15 === r17)) { _fun52888_ip = 671; continue _fun52888 }
+case 548:
+                r17 = _closure0_slot22;
+                r15 = {'channel': null, 'isSmallSize': null};
+                r15[0] = r10;
+                r15[1] = r16;
+                r14 = r4.bind(r0)(r17, r15);
+                _fun52888_ip = 671; continue _fun52888;
+case 578:
+                r17 = _closure0_slot24;
+                r15 = {'isSmallSize': null};
+                r15[0] = r16;
+                r14 = r4.bind(r0)(r17, r15);
+                _fun52888_ip = 671; continue _fun52888;
+case 600:
+                r15 = _closure0_slot23;
+                r7 = {'channel': null, 'isSmallSize': null};
+                r7[0] = r10;
+                r7[1] = r16;
+                r14 = r4.bind(r0)(r15, r7);
+                _fun52888_ip = 671; continue _fun52888;
+case 630:
+                r7 = r8[r40];
+                r7 = r9.bind(r0)(r7);
+                r15 = r7.DisconnectRemoteButton;
+                r7 = {'channel': null, 'isSmallSize': null};
+                r7[0] = r10;
+                r7[1] = r16;
+                r14 = r4.bind(r0)(r15, r7);
+case 671:
+                r7 = {'children': null};
+                r13[3] = r14;
+                r7[0] = r13;
+                r7 = r12.bind(r0)(r11, r7);
+                _fun52888_ip = 726; continue _fun52888;
+case 693:
+                r8 = r8[r38];
+                r8 = r9.bind(r0)(r8);
+                r9 = r8.CallConnectingActionBar;
+                r8 = {'channel': null};
+                r8[0] = r10;
+                r7 = r4.bind(r0)(r9, r8);
+case 726:
+                r5[2] = r7;
+                r5 = r4.bind(r0)(r6, r5);
+                r2[1] = r5;
+                r2 = r4.bind(r0)(r3, r2);
+                return r2;
+            }
+        };
+        r6['default'] = r16;
+        r6['VideoButton'] = r15;
+        r6['ScreenshareButton'] = r14;
+        r6['AudioRouteButton'] = r13;
+        r6['DisconnectCallButton'] = r12;
+        r6['DisconnectStreamButton'] = r11;
+        r6['ActionBarSecondButton'] = r10;
+        r10 = function(a0) { // Original name: useActionBarSecondButtons, environment: r5
+            _fun52884: for(var _fun52884_ip = 0; ; ) switch(_fun52884_ip) {
+case 0:
+                r2 = a0;
+                r6 = r2.channel;
+                r4 = _closure0_slot0;
+                r3 = _closure0_slot3;
+                r2 = r3[r25];
+                r0 = undefined;
+                r4 = r4.bind(r0)(r2);
+                r2 = r4.useIsConnectedToVoiceChannel;
+                r2 = r2.bind(r4)(r6);
+                r4 = _closure0_slot1;
+                r5 = r3[r24];
+                r5 = r4.bind(r0)(r5);
+                r5 = r5.bind(r0)(r6);
+                r7 = r5.isActive;
+                r3 = r3[r33];
+                r3 = r4.bind(r0)(r3);
+                r4 = r3.bind(r0)();
+                r3 = _closure0_slot25;
+                r6 = r3.AUDIO_ROUTE;
+                r5 = r2;
+                if(!r2) { _fun52884_ip = 97; continue _fun52884 }
+case 94:
+                r5 = !r4;
+case 97:
+                r1 = {};
+                r1[6] = r5;
+                r5 = r3.NONE;
+                r0 = true;
+                r1[5] = r0;
+                r6 = r3.SCREEN_SHARE_END;
+                r5 = r2;
+                if(!r2) { _fun52884_ip = 132; continue _fun52884 }
+case 129:
+                r5 = !r4;
+case 132:
+                if(!r5) { _fun52884_ip = 138; continue _fun52884 }
+case 135:
+                r5 = r7;
+case 138:
+                r1[6] = r5;
+                r3 = r3.SCREEN_SHARE_START;
+                if(!r2) { _fun52884_ip = 155; continue _fun52884 }
+case 152:
+                r2 = !r4;
+case 155:
+                r1[3] = r2;
+
+======== Original name: DockSoundboardButton
+Original name: DockSoundboardButton, environment: r1
+            r1 = a0;
+            r6 = r1.onPress;
+            r5 = r1.disabled;
+            r4 = r1.disabledAccessibilityHint;
+            r3 = _closure0_slot9;
+            r12 = _closure0_slot0;
+            r7 = _closure0_slot2;
+            r1 = r7[r15];
+            r0 = undefined;
+            r1 = r12.bind(r0)(r1);
+            r2 = r1.IconButton;
+            r1 = {'accessibilityLabel': null, 'variant': 'secondary', 'size': 'sm', 'icon': null, 'onPress': null, 'disabled': null, 'accessibilityHint': null};
+            r9 = r7[r16];
+            r9 = r12.bind(r0)(r9);
+            r11 = r9.intl;
+            r10 = r11.string;
+            r9 = r7[r16];
+            r9 = r12.bind(r0)(r9);
+            r9 = r9.t;
+            r9 = r9.ABjMWI;
+            r9 = r10.bind(r11)(r9);
+            r1[0] = r9;
+            r8 = _closure0_slot1;
+            r7 = r7[r22];
+            r7 = r8.bind(r0)(r7);
+            r1[3] = r7;
+            r1[4] = r6;
+            r1[5] = r5;
+            r1[6] = r4;
+            r1 = r3.bind(r0)(r2, r1);
+            return r1;
+        };
+        var _closure0_slot14 = r5;
+        r5 = global;
+        r8 = r5.Object;
+        r7 = r8.defineProperty;
+        r6 = '__esModule';
+        r5 = {'value': true};
+        r5 = r7.bind(r8)(r2, r6, r5);
+        r6 = r3[r0];
+        r0 = undefined;
+        r5 = a3;
+        r6 = r5.bind(r0)(r6);
+        var _closure0_slot3 = r6;
+        r5 = r3[r1];
+        r5 = r4.bind(r0)(r5);
+        r5 = r5.View;
+        var _closure0_slot4 = r5;
+        r5 = r3[r2];
+        r5 = r11.bind(r0)(r5);
+        var _closure0_slot5 = r5;
+        r5 = r3[r3];
+        r5 = r11.bind(r0)(r5);
+        var _closure0_slot6 = r5;
+        r5 = r3[r4];
+        r5 = r11.bind(r0)(r5);
+        var _closure0_slot7 = r5;
+        r5 = r3[r5];
+        r5 = r4.bind(r0)(r5);
+        r10 = r5.DOCK_GAP;
+        r5 = r3[r6];
+        r5 = r4.bind(r0)(r5);
+        r5 = r5.InputModes;
+        var _closure0_slot8 = r5;
+        r5 = r3[r7];
+        r5 = r4.bind(r0)(r5);
+        r7 = r5.jsx;
+        var _closure0_slot9 = r7;
+        r5 = r5.jsxs;
+        var _closure0_slot10 = r5;
+        r5 = r3[r8];
+        r8 = r4.bind(r0)(r5);
+        r7 = r8.createStyles;
+        r5 = {'actions': null, 'buttonShadow': null};
+        r9 = {'flexDirection': 'row', 'alignItems': 'center', 'gap': null};
+        r9[2] = r10;
+        r5[0] = r9;
+        r9 = {'borderRadius': null};
+        r10 = r3[r9];
+        r10 = r11.bind(r0)(r10);
+        r10 = r10.modules;
+        r10 = r10.button;
+        r10 = r10.BORDER_RADIUS;
+        r9[0] = r10;
+        r5[1] = r9;
+        r5 = r7.bind(r8)(r5);
+        var _closure0_slot11 = r5;
+        r5 = r6.memo;
+        r1 = function(a0) { // Original name: VoicePanelDockControls, environment: r1
+            _fun72663: for(var _fun72663_ip = 0; ; ) switch(_fun72663_ip) {
+case 0:
+                r2 = a0;
+                r14 = r2.measureGlowOffset;
+                r2 = _closure0_slot11;
+                r0 = undefined;
+                r9 = r2.bind(r0)();
+                r4 = _closure0_slot3;
+                r3 = r4.useContext;
+                r13 = _closure0_slot1;
+                r11 = _closure0_slot2;
+                r2 = r11[r23];
+                r2 = r13.bind(r0)(r2);
+                r2 = r3.bind(r4)(r2);
+                r10 = r2.channelId;
+                r2 = r11[r24];
+                r4 = r13.bind(r0)(r2);
+                r3 = _closure0_slot0;
+                r2 = r11[r9];
+                r2 = r3.bind(r0)(r2);
+                r2 = r2.Shadow;
+                r2 = r2.SHADOW_LOW;
+                r12 = r4.bind(r0)(r2);
+                r2 = r11[r25];
+                r4 = r13.bind(r0)(r2);
+                r2 = r11[r25];
+                r2 = r3.bind(r0)(r2);
+                r2 = r2.SoundboardButtonLocation;
+                r2 = r2.VOICE_PANEL_DOCK;
+                r16 = r4.bind(r0)(r10, r2);
+                r2 = r11[r10];
+                r5 = r3.bind(r0)(r2);
+                r4 = r5.useStateFromStores;
+                r2 = _closure0_slot6;
+                r3 = new Array(1);
+                r3[0] = r2;
+                r2 = function() { // Environment: r8
+                    r3 = _closure0_slot6;
+                    r2 = r3.getMode;
+                    r2 = r2.bind(r3)();
+                    r1 = _closure0_slot8;
+                    r1 = r1.PUSH_TO_TALK;
+                    r0 = r2 === r1;
+                    return r0;
+                };
+                r5 = r4.bind(r5)(r3, r2);
+                r4 = _closure0_slot10;
+                r3 = _closure0_slot4;
+                r2 = {'style': null, 'children': null};
+                r6 = r9.actions;
+                r2[0] = r6;
+                r15 = _closure0_slot9;
+                if(r5) { _fun72663_ip = 298; continue _fun72663 }
+case 208:
+                r5 = r11[r27];
+                r6 = r13.bind(r0)(r5);
+                r5 = {'measureGlowOffset': null, 'hideWhilePressed': true, 'style': null, 'children': null};
+                r5[0] = r14;
+                r17 = r9.buttonShadow;
+                r7 = new Array(2);
+                r7[0] = r17;
+                r17 = {'boxShadow': null};
+                r17[0] = r12;
+                r7[1] = r17;
+                r5[2] = r7;
+                r17 = _closure0_slot12;
+                r7 = {'channelId': null};
+                r7[0] = r10;
+                r7 = r15.bind(r0)(r17, r7);
+                r5[3] = r7;
+                r6 = r15.bind(r0)(r6, r5);
+                r7 = r15;
+                _fun72663_ip = 326; continue _fun72663;
+case 298:
+                r5 = r11[r26];
+                r17 = r13.bind(r0)(r5);
+                r5 = {'measureGlowOffset': null};
+                r5[0] = r14;
+                r6 = r15.bind(r0)(r17, r5);
+                r7 = r15;
+case 326:
+                r5 = new Array(3);
+                r5[0] = r6;
+                r15 = r16.visible;
+                r6 = null;
+                if(!r15) { _fun72663_ip = 474; continue _fun72663 }
+case 348:
+                r11 = r11[r27];
+                r13 = r13.bind(r0)(r11);
+                r11 = {'measureGlowOffset': null, 'hideWhilePressed': null, 'style': null, 'children': null};
+                r11[0] = r14;
+                r14 = r16.disabled;
+                r1 = !r14;
+                r11[1] = r1;
+                r15 = r9.buttonShadow;
+                r14 = new Array(2);
+                r14[0] = r15;
+                r15 = {'boxShadow': null};
+                r15[0] = r12;
+                r14[1] = r15;
+                r11[2] = r14;
+                r15 = _closure0_slot14;
+                r14 = {'onPress': null, 'disabled': null, 'disabledAccessibilityHint': null};
+                r17 = r16.handlePress;
+                r14[0] = r17;
+                r17 = r16.disabled;
+                r14[1] = r17;
+                r16 = r16.disabledAccessibilityHint;
+                r14[2] = r16;
+                r14 = r7.bind(r0)(r15, r14);
+                r11[3] = r14;
+                r6 = r7.bind(r0)(r13, r11);
+case 474:
+                r5[1] = r6;
+                r6 = {'style': null, 'children': null};
+                r11 = r9.buttonShadow;
+                r9 = new Array(2);
+                r9[0] = r11;
+                r11 = {'boxShadow': null};
+                r11[0] = r12;
+                r9[1] = r11;
+                r6[0] = r9;
+                r9 = _closure0_slot13;
+                r8 = {'channelId': null};
+                r8[0] = r10;
+                r8 = r7.bind(r0)(r9, r8);
+                r6[1] = r8;
+                r6 = r7.bind(r0)(r3, r6);
+                r5[2] = r6;
+                r2[1] = r5;
+                r2 = r4.bind(r0)(r3, r2);
+                return r2;
+            }
+        };
+        r1 = r5.bind(r6)(r1);
+        r3 = r3[r28];
+        r5 = r4.bind(r0)(r3);
+        r4 = r5.fileFinishedImporting;
+        r3 = 'modules/voice_panel/native/dock/VoicePanelDockControls.tsx';
+        r3 = r4.bind(r5)(r3);
+        r2['default'] = r1;
+        return r0;
+    };
+    r8 = r10.bind(r5)(r8, r0, r9);
+    r10 = r7.__d;
+    r0 = 18298;
+    r9 = [19, 4950, 2133, 504, 18299, 10473, 1112, 2];
+    r8 = function(a0, a1, a2, a3, a4, a5, a6) {
+        r5 = a1;
+        var _closure0_slot0 = r5;
+        r6 = a2;
+        var _closure0_slot1 = r6;
+        r2 = a5;
+        r4 = a6;
+        var _closure0_slot2 = r4;
+        r1 = global;
+        r9 = r1.Object;
+        r8 = r9.defineProperty;
+        r7 = '__esModule';
+        r1 = {'value': true};
+        r1 = r8.bind(r9)(r2, r7, r1);
+        r7 = r4[r0];
+        r0 = undefined;
+        r1 = a3;
+        r1 = r1.bind(r0)(r7);
+        var _closure0_slot3 = r1;
+        r1 = r4[r1];
+        r1 = r6.bind(r0)(r1);
+        var _closure0_slot4 = r1;
+        r1 = r4[r2];
+        r1 = r6.bind(r0)(r1);
+        var _closure0_slot5 = r1;
+        r1 = {};
+        r6 = 'call control drawer';
+        r1['VOICE_CONTROLS'] = r6;
+        r6 = 'voice panel controls';
+        r1['VOICE_PANEL_CONTROLS'] = r6;
+     
+
+======== Original name: ActionBar,
+Original name: ActionBar, environment: r1
+            _fun53975: for(var _fun53975_ip = 0; ; ) switch(_fun53975_ip) {
+case 0:
+                r4 = a0;
+                r24 = r4.channel;
+                var _closure1_slot0 = r24;
+                r5 = r4.tags;
+                var _closure1_slot1 = r5;
+                r5 = r4.onTagsSave;
+                var _closure1_slot2 = r5;
+                r19 = r4.canPost;
+                var _closure1_slot3 = r19;
+                r15 = r4.submitting;
+                r5 = r4.onSubmit;
+                var _closure1_slot4 = r5;
+                r23 = r4.onShowExpressionPicker;
+                r5 = r4.focusLastInput;
+                var _closure1_slot5 = r5;
+                r13 = r4.lastInput;
+                r20 = r4.isEdit;
+                var _closure1_slot6 = r20;
+                r7 = r4.onLayout;
+                r1 = undefined;
+                var _closure1_slot7 = r1;
+                var _closure1_slot8 = r1;
+                r4 = _closure0_slot33;
+                r12 = r4.bind(r1)();
+                r16 = _closure0_slot0;
+                r17 = _closure0_slot2;
+                r4 = r17[r23];
+                r8 = r16.bind(r1)(r4);
+                r6 = r8.useStateFromStores;
+                r4 = _closure0_slot19;
+                r5 = new Array(1);
+                r5[0] = r4;
+                r4 = function() { // Environment: r14
+                    r3 = _closure0_slot19;
+                    r2 = r3.getUploads;
+                    r1 = _closure1_slot0;
+                    r1 = r1.id;
+                    r0 = _closure0_slot13;
+                    r0 = r0.ChannelMessage;
+                    r0 = r2.bind(r3)(r1, r0);
+                    return r0;
+                };
+                r25 = r6.bind(r8)(r5, r4);
+                r4 = r17[r23];
+                r8 = r16.bind(r1)(r4);
+                r6 = r8.useStateFromStores;
+                r4 = _closure0_slot15;
+                r5 = new Array(1);
+                r5[0] = r4;
+                r4 = function() { // Environment: r14
+                    _fun98635: for(var _fun98635_ip = 0; ; ) switch(_fun98635_ip) {
+case 0:
+                        r2 = _closure1_slot6;
+                        r0 = !r2;
+                        if(r2) { _fun98635_ip = 46; continue _fun98635 }
+case 13:
+                        r4 = _closure0_slot15;
+                        r3 = r4.can;
+                        r2 = _closure0_slot23;
+                        r2 = r2.ATTACH_FILES;
+                        r1 = _closure1_slot0;
+                        r0 = r3.bind(r4)(r2, r1);
+case 46:
+                        return r0;
+                    }
+                };
+                r9 = r6.bind(r8)(r5, r4);
+                r18 = _closure0_slot1;
+                r4 = r17[r32];
+                r5 = r18.bind(r1)(r4);
+                r4 = {'includeKeyboardHeight': true};
+                r4 = r5.bind(r1)(r4);
+                r22 = r4.insets;
+                r4 = r17[r25];
+                r4 = r18.bind(r1)(r4);
+                r6 = r4.bind(r1)();
+                _closure1_slot7 = r6;
+                r4 = r24.isMediaChannel;
+                r8 = r4.bind(r24)();
+                r5 = r17[r58];
+                r5 = r16.bind(r1)(r5);
+                r5 = r5.KeyboardTypes;
+                r5 = r5.MEDIA;
+                r3 = r6 === r5;
+                _closure1_slot8 = r3;
+                if(r8) { _fun53975_ip = 325; continue _fun53975 }
+case 305:
+                r4 = r9;
+                if(!r9) { _fun53975_ip = 322; continue _fun53975 }
+case 311:
+                r5 = r25.length;
+                r0 = 0;
+                r4 = r5 > r0;
+case 322:
+                r8 = r4;
+case 325:
+                r4 = r24.availableTags;
+                r2 = null;
+                r11 = r2 != r4;
+                if(!r11) { _fun53975_ip = 366; continue _fun53975 }
+case 340:
+                r5 = r24.availableTags;
+                r2 = r5 == r2;
+                r4 = undefined;
+                if(r2) { _fun53975_ip = 360; continue _fun53975 }
+case 355:
+                r4 = r5.length;
+case 360:
+                r0 = 0;
+                r11 = r4 > r0;
+case 366:
+                r6 = _closure0_slot30;
+                r5 = _closure0_slot9;
+                r4 = {'onLayout': null, 'style': null, 'children': null};
+                r4[0] = r7;
+                r21 = r12.actionsContainer;
+                r7 = new Array(2);
+                r7[0] = r21;
+                r21 = {'marginBottom': null};
+                r22 = r22.bottom;
+                r21[0] = r22;
+                r7[1] = r21;
+                r4[1] = r7;
+                if(!r8) { _fun53975_ip = 470; continue _fun53975 }
+case 428:
+                r22 = _closure0_slot29;
+                r7 = r17[r70];
+                r21 = r18.bind(r1)(r7);
+                r7 = {'attachments': null, 'channelId': null, 'highlightThumbnails': true};
+                r7[0] = r25;
+                r24 = r24.id;
+                r7[1] = r24;
+                r8 = r22.bind(r1)(r21, r7);
+case 470:
+                r7 = new Array(2);
+                r7[0] = r8;
+                r8 = {'style': null, 'children': null};
+                r21 = r12.actions;
+                r8[0] = r21;
+                r21 = r9;
+                if(!r21) { _fun53975_ip = 670; continue _fun53975 }
+case 507:
+                r24 = _closure0_slot29;
+                r9 = r17[r71];
+                r9 = r16.bind(r1)(r9);
+                r22 = r9.HeaderActionButton;
+                r9 = {'accessibilityLabel': null, 'style': null, 'IconComponent': null, 'onPress': null, 'foregroundRipple': true};
+                r25 = r17[r43];
+                r25 = r16.bind(r1)(r25);
+                r27 = r25.intl;
+                r26 = r27.string;
+                r25 = r17[r43];
+                r25 = r16.bind(r1)(r25);
+                r25 = r25.t;
+                r25 = r25.aDZSuz;
+                r25 = r26.bind(r27)(r25);
+                r9[0] = r25;
+                r26 = r12.actionButton;
+                r25 = new Array(2);
+                r25[0] = r26;
+                r26 = r12.mediaButton;
+                r25[1] = r26;
+                r9[1] = r25;
+                if(r3) { _fun53975_ip = 632; continue _fun53975 }
+case 615:
+                r25 = r17[r73];
+                r25 = r16.bind(r1)(r25);
+                r25 = r25.ImageIcon;
+                _fun53975_ip = 649; continue _fun53975;
+case 632:
+                r26 = r17[r72];
+                r26 = r16.bind(r1)(r26);
+                r25 = r26.KeyboardIcon;
+case 649:
+                r9[2] = r25;
+                r25 = function() { // Original name: handlePressMediaButton, environment: r14
+                    _fun98636: for(var _fun98636_ip = 0; ; ) switch(_fun98636_ip) {
+case 0:
+                        r0 = _closure1_slot8;
+                        if(r0) { _fun98636_ip = 65; continue _fun98636 }
+case 10:
+                        r4 = _closure0_slot0;
+                        r3 = _closure0_slot2;
+                        r3 = r3[r74];
+                        r0 = undefined;
+                        r5 = r4.bind(r0)(r3);
+                        r4 = r5.showSimpleMediaKeyboard;
+                        r3 = _closure1_slot0;
+                        r3 = r4.bind(r5)(r3);
+                        r3 = _closure0_slot6;
+                        r2 = r3.dismiss;
+                        r2 = r2.bind(r3)();
+                        _fun98636_ip = 75; continue _fun98636;
+case 65:
+                        r1 = _closure1_slot5;
+                        r0 = undefined;
+                        r1 = r1.bind(r0)();
+case 75:
+                        r2 = _closure0_slot0;
+                        r1 = _closure0_slot2;
+                        r1 = r1[r75];
+                        r0 = undefined;
+                        r3 = r2.bind(r0)(r1);
+                        r2 = r3.trackForumChannelMediaUploaderClicked;
+                        r1 = {'isMobile': true};
+                        r1 = r2.bind(r3)(r1);
+                        return r0;
+                    }
+                };
+                r9[3] = r25;
+                r21 = r24.bind(r1)(r22, r9);
+case 670:
+                r9 = new Array(4);
+                r9[0] = r21;
+                if(!r11) { _fun53975_ip = 827; continue _fun53975 }
+case 684:
+                r24 = _closure0_slot29;
+                r21 = r17[r71];
+                r21 = r16.bind(r1)(r21);
+                r22 = r21.HeaderActionButton;
+                r21 = {'accessibilityLabel': null, 'style': null, 'IconComponent': null, 'onPress': null, 'foregroundRipple': true};
+                r25 = r17[r43];
+                r25 = r16.bind(r1)(r25);
+                r27 = r25.intl;
+                r26 = r27.string;
+                r25 = r17[r43];
+                r25 = r16.bind(r1)(r25);
+                r25 = r25.t;
+                r25 = r25["112vVE"];
+                r25 = r26.bind(r27)(r25);
+                r21[0] = r25;
+                r26 = r12.actionButton;
+                r25 = new Array(2);
+                r25[0] = r26;
+            
