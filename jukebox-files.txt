@@ -1,0 +1,113 @@
+/data/data/com.discord/cache/deltacord:
+total 580
+drwx--S---  2 u0_a192 u0_a192_cache   4096 2026-12-11 14:51 .
+drwxrws--x 10 u0_a192 u0_a192_cache   4096 2026-12-11 14:53 ..
+-rw-------  1 u0_a192 u0_a192_cache 553741 2026-12-11 14:51 bundle.js
+-rw-------  1 u0_a192 u0_a192_cache    453 2026-12-11 14:51 dexkit.json
+-rw-------  1 u0_a192 u0_a192_cache     68 2026-12-11 14:51 etag.txt
+
+/data/data/com.discord/files/pyoncord:
+total 228
+drwxrwxrwx 9 u0_a192 u0_a192  4096 2026-12-11 14:54 .
+drwxrwxrwx 7 u0_a192 u0_a192  4096 2026-12-11 14:53 ..
+-rw------- 1 u0_a192 u0_a192    16 2026-12-11 14:53 animations.json
+drwx------ 2 u0_a192 u0_a192  4096 2026-12-11 14:54 backups
+drwx------ 2 u0_a192 u0_a192  4096 2026-12-11 14:54 caches
+-rw------- 1 u0_a192 u0_a192 56914 2026-12-11 14:52 current-theme.json
+-rw------- 1 u0_a192 u0_a192    38 2026-12-11 14:53 deltacord-crashguard.json
+-rw------- 1 u0_a192 u0_a192  3753 2026-12-11 14:54 deltacord-doctor-report.txt
+-rw------- 1 u0_a192 u0_a192    53 2026-12-11 14:53 deltacord-features.json
+drwx------ 2 u0_a192 u0_a192  4096 2026-12-11 14:52 deltacord-sounds
+-rw------- 1 u0_a192 u0_a192  3718 2026-12-11 14:53 deltacord-startup.json
+-rw------- 1 u0_a192 u0_a192    12 2026-12-11 14:53 deltacord-world.json
+drwx------ 3 u0_a192 u0_a192  4096 2026-12-11 14:53 downloads
+-rw------- 1 u0_a192 u0_a192  1766 2026-12-11 14:53 fonts.json
+-rw------- 1 u0_a192 u0_a192  2458 2026-12-11 14:52 freeze-report.txt
+-rw------- 1 u0_a192 u0_a192  2943 2026-12-11 14:53 jukebox-selftest-result.json
+-rw------- 1 u0_a192 u0_a192   183 2026-12-11 14:53 last-exit.txt
+-rw-rw-rw- 1 u0_a192 u0_a192   163 2026-12-11 14:53 loader.json
+drwx------ 3 u0_a192 u0_a192  4096 2026-12-11 14:53 plugins
+drwx------ 2 u0_a192 u0_a192  4096 2026-12-11 14:53 preloads
+-rw------- 1 u0_a192 u0_a192    77 2026-12-11 14:53 startup-recovery.json
+drwx------ 3 u0_a192 u0_a192  4096 2026-12-11 14:52 themes
+
+/data/data/com.discord/files/pyoncord/backups:
+total 288
+drwx------ 2 u0_a192 u0_a192   4096 2026-12-11 14:54 .
+drwxrwxrwx 9 u0_a192 u0_a192   4096 2026-12-11 14:54 ..
+-rw------- 1 u0_a192 u0_a192 263914 2026-12-11 14:54 backup-1797000898071.json
+-rw------- 1 u0_a192 u0_a192    115 2026-12-11 14:54 index.json
+
+/data/data/com.discord/files/pyoncord/caches:
+total 60
+drwx------ 2 u0_a192 u0_a192  4096 2026-12-11 14:54 .
+drwxrwxrwx 9 u0_a192 u0_a192  4096 2026-12-11 14:54 ..
+-rw------- 1 u0_a192 u0_a192 39633 2026-12-11 14:54 metro_modules.json
+
+/data/data/com.discord/files/pyoncord/deltacord-sounds:
+total 32
+drwx------ 2 u0_a192 u0_a192 4096 2026-12-11 14:52 .
+drwxrwxrwx 9 u0_a192 u0_a192 4096 2026-12-11 14:54 ..
+-rw------- 1 u0_a192 u0_a192 1036 2026-12-11 14:52 cache-no7hau.wav
+-rw------- 1 u0_a192 u0_a192  844 2026-12-11 14:52 silent.wav
+
+/data/data/com.discord/files/pyoncord/downloads:
+total 24
+drwx------ 3 u0_a192 u0_a192 4096 2026-12-11 14:53 .
+drwxrwxrwx 9 u0_a192 u0_a192 4096 2026-12-11 14:54 ..
+drwx------ 3 u0_a192 u0_a192 4096 2026-12-11 14:53 fonts
+
+/data/data/com.discord/files/pyoncord/downloads/fonts:
+total 24
+drwx------ 3 u0_a192 u0_a192 4096 2026-12-11 14:53 .
+drwx------ 3 u0_a192 u0_a192 4096 2026-12-11 14:53 ..
+drwx------ 2 u0_a192 u0_a192 4096 2026-12-11 14:53 Determination
+
+/data/data/com.discord/files/pyoncord/downloads/fonts/Determination:
+total 588
+drwx------ 2 u0_a192 u0_a192  4096 2026-12-11 14:53 .
+drwx------ 3 u0_a192 u0_a192  4096 2026-12-11 14:53 ..
+-rw------- 1 u0_a192 u0_a192 40124 2026-12-11 14:53 ABCGintoNord-ExtraBold.ttf
+-rw------- 1 u0_a192 u0_a192 40124 2026-12-11 14:53 ggmono-Bold.ttf
+-rw------- 1 u0_a192 u0_a192 40124 2026-12-11 14:53 ggmono-Normal.ttf
+-rw------- 1 u0_a192 u0_a192 40124 2026-12-11 14:53 ggsans-Bold.ttf
+-rw------- 1 u0_a192 u0_a192 40124 2026-12-11 14:53 ggsans-BoldItalic.ttf
+-rw------- 1 u0_a192 u0_a192 40124 2026-12-11 14:53 ggsans-ExtraBold.ttf
+-rw------- 1 u0_a192 u0_a192 40124 2026-12-11 14:53 ggsans-ExtraBoldItalic.ttf
+-rw------- 1 u0_a192 u0_a192 40124 2026-12-11 14:53 ggsans-Medium.ttf
+-rw------- 1 u0_a192 u0_a192 40124 2026-12-11 14:53 ggsans-MediumItalic.ttf
+-rw------- 1 u0_a192 u0_a192 40124 2026-12-11 14:53 ggsans-Normal.ttf
+-rw------- 1 u0_a192 u0_a192 40124 2026-12-11 14:53 ggsans-NormalItalic.ttf
+-rw------- 1 u0_a192 u0_a192 40124 2026-12-11 14:53 ggsans-Semibold.ttf
+-rw------- 1 u0_a192 u0_a192 40124 2026-12-11 14:53 ggsans-SemiboldItalic.ttf
+
+/data/data/com.discord/files/pyoncord/plugins:
+total 40
+drwx------ 3 u0_a192 u0_a192 4096 2026-12-11 14:53 .
+drwxrwxrwx 9 u0_a192 u0_a192 4096 2026-12-11 14:54 ..
+drwx------ 2 u0_a192 u0_a192 4096 2026-12-11 14:52 manifests
+-rw------- 1 u0_a192 u0_a192   96 2026-12-11 14:52 repositories.json
+-rw------- 1 u0_a192 u0_a192  796 2026-12-11 14:53 settings.json
+
+/data/data/com.discord/files/pyoncord/plugins/manifests:
+total 24
+drwx------ 2 u0_a192 u0_a192 4096 2026-12-11 14:52 .
+drwx------ 3 u0_a192 u0_a192 4096 2026-12-11 14:53 ..
+-rw------- 1 u0_a192 u0_a192  326 2026-12-11 14:52 pylixonly.hidechatbutton.json
+
+/data/data/com.discord/files/pyoncord/preloads:
+total 16
+drwx------ 2 u0_a192 u0_a192 4096 2026-12-11 14:53 .
+drwxrwxrwx 9 u0_a192 u0_a192 4096 2026-12-11 14:54 ..
+
+/data/data/com.discord/files/pyoncord/themes:
+total 24
+drwx------ 3 u0_a192 u0_a192 4096 2026-12-11 14:52 .
+drwxrwxrwx 9 u0_a192 u0_a192 4096 2026-12-11 14:54 ..
+drwx------ 2 u0_a192 u0_a192 4096 2026-12-11 14:52 colors
+
+/data/data/com.discord/files/pyoncord/themes/colors:
+total 24
+drwx------ 2 u0_a192 u0_a192 4096 2026-12-11 14:52 .
+drwx------ 3 u0_a192 u0_a192 4096 2026-12-11 14:52 ..
+-rw------- 1 u0_a192 u0_a192   41 2026-12-11 14:52 preferences.json

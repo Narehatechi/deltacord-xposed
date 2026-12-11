@@ -1,0 +1,1 @@
+Run 48805864469 · Discord 354012 · bundle https://raw.githubusercontent.com/Narehatechi/deltacord-xposed/b4d238bde1be9cadb6395935de69d7d59290c3dd/deltacord.min.js · 2026-12-11T14:55:00Z
