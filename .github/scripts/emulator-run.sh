@@ -97,10 +97,28 @@ scenario() { # name, plugins...
   fi
   # Visits are short: a picture every couple of seconds instead.
   case "$files" in *visitor-selftest*)
-    for n in $(seq 10 45); do
-      timeout 20 adb exec-out screencap -p > "results/$name-frame$n.png" 2>/dev/null || true
-      sleep 1
-    done
+    # Find each answer on the screen and tap it, with a picture before and after.
+    tap_text() {
+      for try in 1 2 3 4 5 6 7 8; do
+        b=$(timeout 25 adb shell "uiautomator dump /sdcard/v.xml >/dev/null 2>&1; cat /sdcard/v.xml" < /dev/null | grep -o "content-desc=\"$1\"[^>]*bounds=\"[^\"]*\"" | head -1 | grep -o '[0-9]*' | tail -4 | tr '\n' ' ')
+        set -- "$1" $b
+        if [ "$#" -ge 5 ]; then
+          timeout 20 adb exec-out screencap -p > "results/$name-before-$1.png" 2>/dev/null
+          a shell input tap $(( ($2 + $4) / 2 )) $(( ($3 + $5) / 2 ))
+          echo "tapped $1 at $2 $3 $4 $5" | tee -a "results/$name-taps.txt"
+          return 0
+        fi
+        sleep 2
+      done
+      echo "never found $1" | tee -a "results/$name-taps.txt"
+    }
+    sleep 18
+    tap_text "Test answer"
+    tap_text "Both!!"
+    sleep 4
+    timeout 20 adb exec-out screencap -p > "results/$name-last.png" 2>/dev/null
+    sleep 8
+    timeout 20 adb exec-out screencap -p > "results/$name-gone.png" 2>/dev/null
     a shell "cat $DATA/visitor-selftest-result.json" > "results/$name-visitor.json" 2>/dev/null || true ;;
   esac
   for t in 20 45 "$WAIT"; do
