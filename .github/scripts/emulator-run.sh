@@ -95,6 +95,14 @@ scenario() { # name, plugins...
       sleep 0.4
     done
   fi
+  # Visits are short: a picture every couple of seconds instead.
+  case "$files" in *visitor-selftest*)
+    for n in $(seq 10 45); do
+      timeout 20 adb exec-out screencap -p > "results/$name-frame$n.png" 2>/dev/null || true
+      sleep 1
+    done
+    a shell "cat $DATA/visitor-selftest-result.json" > "results/$name-visitor.json" 2>/dev/null || true ;;
+  esac
   for t in 20 45 "$WAIT"; do
     sleep $(( t == 20 ? 20 : (t == 45 ? 25 : WAIT - 45) ))
     quiet_dialogs
