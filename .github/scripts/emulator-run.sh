@@ -112,13 +112,13 @@ scenario() { # name, plugins...
       done
       echo "never found $1" | tee -a "results/$name-taps.txt"
     }
-    sleep 18
-    tap_text "Test answer"
-    tap_text "Both!!"
-    sleep 4
-    timeout 20 adb exec-out screencap -p > "results/$name-last.png" 2>/dev/null
-    sleep 8
-    timeout 20 adb exec-out screencap -p > "results/$name-gone.png" 2>/dev/null
+    sleep 28
+    shot() { timeout 20 adb exec-out screencap -p > "results/$name-$1.png" 2>/dev/null; }
+    shot p1
+    a shell input swipe 540 1900 540 500 400; sleep 3; shot p2
+    a shell input swipe 540 1900 540 500 400; sleep 3; shot p3
+    a shell input swipe 540 400 540 2100 200; sleep 1; a shell input swipe 540 400 540 2100 200; sleep 2
+    a shell input tap 890 270; sleep 4; shot p4
     a shell "cat $DATA/visitor-selftest-result.json" > "results/$name-visitor.json" 2>/dev/null || true ;;
   esac
   for t in 20 45 "$WAIT"; do
