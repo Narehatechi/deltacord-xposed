@@ -1,0 +1,587 @@
+      var _closure0_slot1 = r2;
+        r2 = a5;
+        r3 = a6;
+        var _closure0_slot2 = r3;
+        r5 = global;
+        r8 = r5.Object;
+        r7 = r8.defineProperty;
+        r6 = '__esModule';
+        r5 = {'value': true};
+        r5 = r7.bind(r8)(r2, r6, r5);
+        r3 = r3[r3];
+        r0 = undefined;
+        r5 = r4.bind(r0)(r3);
+        r4 = r5.fileFinishedImporting;
+        r3 = 'modules/user_profile/ProfileUpdateRequestUtils.tsx';
+        r3 = r4.bind(r5)(r3);
+        r3 = function(a0, a1) { // Original name: getProfileChangesForUpdateRequest, environment: r1
+            _fun50631: for(var _fun50631_ip = 0; ; ) switch(_fun50631_ip) {
+case 0:
+                r5 = a0;
+                r4 = {};
+                r6 = r5.pendingBanner;
+                r1 = undefined;
+                if(!(r1 !== r6)) { _fun50631_ip = 86; continue _fun50631 }
+case 17:
+                r7 = r5.pendingBanner;
+                r2 = null;
+                r3 = r7 == r2;
+                r6 = undefined;
+                if(r3) { _fun50631_ip = 40; continue _fun50631 }
+case 34:
+                r6 = r7.imageUri;
+case 40:
+                if(!(r6 == r2)) { _fun50631_ip = 46; continue _fun50631 }
+case 44:
+                r6 = null;
+case 46:
+                r4['banner'] = r6;
+                r6 = r5.pendingBanner;
+                if(!(r2 !== r6)) { _fun50631_ip = 86; continue _fun50631 }
+case 62:
+                r6 = r5.pendingBanner;
+                r6 = r6.originalMd5;
+                if(!(r6 == r2)) { _fun50631_ip = 80; continue _fun50631 }
+case 78:
+                r6 = null;
+case 80:
+                r4['bannerOriginalMd5'] = r6;
+case 86:
+                r6 = r5.pendingBio;
+                r2 = null;
+                if(!(r2 != r6)) { _fun50631_ip = 110; continue _fun50631 }
+case 98:
+                r6 = r5.pendingBio;
+                r4['bio'] = r6;
+case 110:
+                r6 = r5.pendingPronouns;
+                if(!(r2 != r6)) { _fun50631_ip = 132; continue _fun50631 }
+case 120:
+                r6 = r5.pendingPronouns;
+                r4['pronouns'] = r6;
+case 132:
+                r6 = r5.pendingAccentColor;
+                if(!(r1 !== r6)) { _fun50631_ip = 154; continue _fun50631 }
+case 142:
+                r6 = r5.pendingAccentColor;
+                r4['accent_color'] = r6;
+case 154:
+                r6 = r5.pendingThemeColors;
+                if(!(r1 !== r6)) { _fun50631_ip = 176; continue _fun50631 }
+case 164:
+                r6 = r5.pendingThemeColors;
+                r4['theme_colors'] = r6;
+case 176:
+                r12 = r5.pendingProfileEffect;
+                r7 = r5.pendingProfileFrame;
+                if(!(r1 === r12)) { _fun50631_ip = 199; continue _fun50631 }
+case 192:
+                if(!(r1 !== r7)) { _fun50631_ip = 431; continue _fun50631 }
+case 199:
+                r8 = a1;
+                r9 = _closure0_slot1;
+                r11 = _closure0_slot2;
+                r6 = r11[r1];
+                r6 = r9.bind(r1)(r6);
+                r8 = r6.bind(r1)(r8);
+                r3 = r8 == r2;
+                r6 = undefined;
+                if(r3) { _fun50631_ip = 242; continue _fun50631 }
+case 236:
+                r6 = r8.collectibles;
+case 242:
+                if(!(r6 == r2)) { _fun50631_ip = 250; continue _fun50631 }
+case 246:
+                r6 = new Array(0);
+case 250:
+                r10 = new Array(0);
+                r13 = 0;
+                r15 = r10;
+                r14 = r6;
+                r0 = arraySpread(r16, r15, r14);
+                r9 = r10;
+                if(!(r1 !== r12)) { _fun50631_ip = 358; continue _fun50631 }
+case 273:
+                r8 = r10.filter;
+                r6 = function(a0) { // Environment: r5
+                    r2 = a0;
+                    r2 = r2.type;
+                    r3 = _closure0_slot0;
+                    r1 = _closure0_slot2;
+                    r1 = r1[r2];
+                    r0 = undefined;
+                    r1 = r3.bind(r0)(r1);
+                    r1 = r1.CollectiblesItemType;
+                    r1 = r1.PROFILE_EFFECT;
+                    r0 = r2 !== r1;
+                    return r0;
+                };
+                r6 = r8.bind(r10)(r6);
+                r9 = r6;
+                if(!(r2 !== r12)) { _fun50631_ip = 358; continue _fun50631 }
+case 297:
+                r10 = r6.push;
+                r8 = {'skuId': null, 'type': null};
+                r12 = r12.skuId;
+                r8[0] = r12;
+                r12 = _closure0_slot0;
+                r11 = r11[r2];
+                r11 = r12.bind(r1)(r11);
+                r11 = r11.CollectiblesItemType;
+                r11 = r11.PROFILE_EFFECT;
+                r8[1] = r11;
+                r8 = r10.bind(r6)(r8);
+                r9 = r6;
+case 358:
+                r8 = r9;
+                if(!(r1 !== r7)) { _fun50631_ip = 402; continue _fun50631 }
+case 365:
+                r6 = r9.filter;
+                r5 = function(a0) { // Environment: r5
+                    r2 = a0;
+                    r2 = r2.type;
+                    r3 = _closure0_slot0;
+                    r1 = _closure0_slot2;
+                    r1 = r1[r2];
+                    r0 = undefined;
+                    r1 = r3.bind(r0)(r1);
+                    r1 = r1.CollectiblesItemType;
+                    r1 = r1.PROFILE_FRAME;
+                    r0 = r2 !== r1;
+                    return r0;
+                };
+                r5 = r6.bind(r9)(r5);
+                r8 = r5;
+                if(!(r2 !== r7)) { _fun50631_ip = 402; continue _fun50631 }
+case 389:
+                r6 = r5.push;
+                r6 = r6.bind(r5)(r7);
+                r8 = r5;
+case 402:
+                r5 = {'collectibles_sku_ids': null};
+                r7 = r8.map;
+                r6 = function(a0) {
+                    r0 = a0;
+                    r0 = r0.skuId;
+                    return r0;
+                };
+                r6 = r7.bind(r8)(r6);
+                r5[0] = r6;
+                _fun50631_ip = 433; continue _fun50631;
+case 431:
+                r5 = {};
+case 433:
+                r6 = r5.collectibles_sku_ids;
+                if(!(r1 !== r6)) { _fun50631_ip = 455; continue _fun50631 }
+case 443:
+                r5 = r5.collectibles_sku_ids;
+                r4['collectibles_sku_ids'] = r5;
+case 455:
+                return r4;
+            }
+        };
+        r2['getProfileChangesForUpdateRequest'] = r3;
+        r3 = function(a0) { // Original name: getAccountUpdateForUpdateRequest, environment: r1
+            _fun50632: for(var _fun50632_ip = 0; ; ) switch(_fun50632_ip) {
+case 0:
+                r3 = a0;
+                r2 = {};
+                r4 = r3.pendingGlobalName;
+                r0 = undefined;
+                if(!(r0 !== r4)) { _fun50632_ip = 29; continue _fun50632 }
+case 17:
+                r4 = r3.pendingGlobalName;
+                r2['globalName'] = r4;
+case 29:
+                r4 = r3.pendingNameplate;
+                if(!(r0 !== r4)) { _fun50632_ip = 51; continue _fun50632 }
+case 39:
+                r4 = r3.pendingNameplate;
+                r2['nameplate'] = r4;
+case 51:
+                r4 = r3.pendingAvatar;
+                if(!(r0 !== r4)) { _fun50632_ip = 177; continue _fun50632 }
+case 61:
+                r4 = r3.pendingAvatar;
+                r1 = null;
+                if(!(r1 !== r4)) { _fun50632_ip = 171; continue _fun50632 }
+case 73:
+                r6 = r4.assetOrigin;
+                r7 = _closure0_slot0;
+                r5 = _closure0_slot2;
+                r5 = r5[r0];
+                r5 = r7.bind(r0)(r5);
+                r5 = r5.AssetOriginTypes;
+                r5 = r5.ARCHIVED_ASSET;
+                if(!(r6 !== r5)) { _fun50632_ip = 152; continue _fun50632 }
+case 115:
+                r5 = r4.imageUri;
+                r2['avatar'] = r5;
+                r5 = r4.description;
+                r2['avatarDescription'] = r5;
+                r5 = r4.originalMd5;
+                r2['avatarOriginalMd5'] = r5;
+                _fun50632_ip = 177; continue _fun50632;
+case 152:
+                r4 = r4.o
+
+######## saveProfileChanges generator: 4 hits
+
+---- @59717443
+        r1 = r0[Symbol.iterator];
+                r0 = r1().next;
+case 74:
+                r6 = r0;
+                r7 = r6().value;
+                r6 = r1;
+                if(!(r6 !== r3)) { _fun38768_ip = 149; continue _fun38768 }
+case 88:
+                r6 = r5.getPendingChanges;
+                r6 = r6.bind(r5)(r7);
+                r4 = r6;
+                r6 = r6.pendingBio;
+                if(!(r3 !== r6)) { _fun38768_ip = 130; continue _fun38768 }
+case 112:
+                r6 = r4;
+                r6 = r6.pendingBio;
+                r6 = r6.length;
+                if(!(!(r6 > r2))) { _fun38768_ip = 132; continue _fun38768 }
+case 130:
+                _fun38768_ip = 74; continue _fun38768;
+case 132:
+                r0 = r1;
+                r0.return();
+                r0 = false;
+                return r0;
+case 142:
+                CatchBlockStart(arg_register=0);
+                r1.return();
+                throw r0;
+case 149:
+                r0 = true;
+                return r0;
+            }
+        };
+        r14[13] = r5;
+        var _closure0_slot15 = r9;
+        r5 = 'UserProfileSettingsStore';
+        r9['displayName'] = r5;
+        r5 = r6[r6];
+        r19 = r8.bind(r2)(r5);
+        r5 = {'USER_SETTINGS_MODAL_INIT': null, 'USER_SETTINGS_MODAL_OPEN': null, 'USER_SETTINGS_MODAL_SET_SECTION': null, 'USER_PROFILE_SETTINGS_INIT': null, 'USER_PROFILE_SETTINGS_SET_GUILD': null, 'USER_PROFILE_SETTINGS_CLOSE': null, 'USER_PROFILE_SETTINGS_RESET_AND_CLOSE_FORM': null, 'USER_PROFILE_SETTINGS_SUBMIT': null, 'USER_PROFILE_SETTINGS_SUBMIT_SUCCESS': null, 'USER_PROFILE_SETTINGS_SUBMIT_FAILURE': null, 'USER_PROFILE_SETTINGS_SET_PENDING_CHANGES': null, 'USER_PROFILE_SETTINGS_SET_TRY_IT_OUT_AVATAR': null, 'USER_PROFILE_SETTINGS_SET_TRY_IT_OUT_AVATAR_DECORATION': null, 'USER_PROFILE_SETTINGS_SET_TRY_IT_OUT_PROFILE_EFFECT': null, 'USER_PROFILE_SETTINGS_SET_TRY_IT_OUT_BANNER': null, 'USER_PROFILE_SETTINGS_SET_TRY_IT_OUT_THEME_COLORS': null, 'USER_PROFILE_SETTINGS_SET_TRY_IT_OUT_DISPLAY_NAME_STYLES': null, 'USER_PROFILE_SETTINGS_SET_TRY_IT_OUT_CUSTOM_TYPING_INDICATOR_STYLE': null, 'USER_PROFILE_SETTINGS_SET_TRY_IT_OUT_PRESET': null, 'USER_PROFILE_SETTINGS_CLEAR_ERRORS': null, 'USER_PROFILE_SETTINGS_RESET_PENDING_ACCOUNT_CHANGES': null, 'USER_PROFILE_SETTINGS_RESET_PENDING_PROFILE_CHANGES': null, 'USER_PROFILE_SETTINGS_RESET_PENDING_CHANGES': null, 'USER_PROFILE_SETTINGS_RESET_TRY_IT_OUT_CHANGES': null, 'USER_PROFILE_SETTINGS_RESET_PENDING_LEGACY_USERNAME_DISABLED': null, 'USER_PROFILE_SETTINGS_RESET_PENDING_PRIMARY_GUILD_CHANGES': null, 'USER_PROFILE_UPDATE_FAILURE': null, 'LOGOUT': null};
+        r5[0] = r12;
+        r5[1] = r12;
+        r12 = function(a0) { // Original name: handleSectionChange, environment: r11
+            _fun38769: for(var _fun38769_ip = 0; ; ) switch(_fun38769_ip) {
+case 0:
+                r1 = a0;
+                r3 = r1.section;
+                r1 = _closure0_slot4;
+                r1 = r1.ACCOUNT;
+                if(!(r3 === r1)) { _fun38769_ip = 49; continue _fun38769 }
+case 25:
+                r1 = _closure0_slot2;
+                r1 = r1.OPEN;
+                _closure0_slot13 = r1;
+                r1 = {};
+                _closure0_slot14 = r1;
+                r0 = undefined;
+                return r0;
+case 49:
+                r0 = false;
+                return r0;
+            }
+        };
+        r5[2] = r12;
+        r12 = function(a0) { // Original name: handleInit, environment: r11
+            _fun38770: for(var _fun38770_ip = 0; ; ) switch(_fun38770_ip) {
+case 0:
+                r2 = a0;
+                r4 = r2.guildId;
+                r0 = null;
+                r1 = r0 == r4;
+                r0 = undefined;
+                r2 = undefined;
+                if(r1) { _fun38770_ip = 46; continue _fun38770 }
+case 24:
+                r6 = _closure0_slot9;
+                r5 = r6.has;
+                r5 = r5.bind(r6)(r4);
+                r2 = undefined;
+                if(r5) { _fun38770_ip = 46; continue _
+---- @67524173
+             r1 = r1.DEFAULT_LOGGED_OUT;
+                    r1 = r2.bind(r3)(r1);
+                    return r0;
+                };
+                r1 = r2.bind(r3)(r1);
+                return r1;
+            }
+        };
+        r2['disableAccount'] = r4;
+        r2['saveProfileAndAccountRequest'] = r3;
+        r3 = function(a0) { // Original name: saveProfileAndAccountChanges, environment: r1
+            _fun41957: for(var _fun41957_ip = 0; ; ) switch(_fun41957_ip) {
+case 0:
+                r8 = a0;
+                r25 = r8.username;
+                r18 = r8.discriminator;
+                r24 = r8.email;
+                r23 = r8.emailToken;
+                r22 = r8.password;
+                r21 = r8.avatar;
+                var _closure1_slot0 = r21;
+                r20 = r8.avatarDescription;
+                r19 = r8.avatarId;
+                var _closure1_slot1 = r19;
+                r15 = r8.avatarDecoration;
+                r9 = r8.newPassword;
+                r17 = r8.globalName;
+                r16 = r8.legacyUsername;
+                r14 = r8.nameplate;
+                r7 = r8.primaryGuildId;
+                r6 = r8.displayNameStyles;
+                r11 = r8.typingIndicatorStyle;
+                r13 = r8.avatarOriginalMd5;
+                r10 = _closure0_slot1;
+                r12 = _closure0_slot2;
+                r8 = r12[r3];
+                r1 = undefined;
+                r27 = r10.bind(r1)(r8);
+                r26 = r27.dispatch;
+                r8 = {'type': 'USER_PROFILE_SETTINGS_SUBMIT'};
+                r8 = r26.bind(r27)(r8);
+                r8 = {'username': null, 'email': null, 'email_token': null, 'password': null, 'avatar': null, 'avatar_description': null, 'avatar_id': null, 'discriminator': null, 'global_name': null, 'legacy_username': null, 'new_password': null};
+                r8[0] = r25;
+                r8[1] = r24;
+                r8[2] = r23;
+                r8[3] = r22;
+                r8[4] = r21;
+                r8[5] = r20;
+                r8[6] = r19;
+                r8[7] = r18;
+                r8[8] = r17;
+                r8[9] = r16;
+                r8[10] = r9;
+                if(!(r1 !== r15)) { _fun41957_ip = 243; continue _fun41957 }
+case 215:
+                r0 = null;
+                r2 = r15 == r0;
+                r9 = undefined;
+                if(r2) { _fun41957_ip = 231; continue _fun41957 }
+case 226:
+                r9 = r15.skuId;
+case 231:
+                if(!(r9 == r0)) { _fun41957_ip = 237; continue _fun41957 }
+case 235:
+                r9 = null;
+case 237:
+                r8['avatar_decoration_sku_id'] = r9;
+case 243:
+                if(!(r1 !== r14)) { _fun41957_ip = 277; continue _fun41957 }
+case 247:
+                r0 = null;
+                r2 = r14 == r0;
+                r9 = undefined;
+                if(r2) { _fun41957_ip = 263; continue _fun41957 }
+case 258:
+                r9 = r14.skuId;
+case 263:
+                if(!(r9 == r0)) { _fun41957_ip = 269; continue _fun41957 }
+case 267:
+                r9 = null;
+case 269:
+                r8['nameplate_sku_id'] = r9;
+case 277:
+                if(!(r1 !== r7)) { _fun41957_ip = 289; continue _fun41957 }
+case 281:
+                r8['primary_guild_id'] = r7;
+case 289:
+                r2 = null;
+                if(!(r2 == r6)) { _fun41957_ip = 319; continue _fun41957 }
+case 295:
+                if(!(r2 === r6)) { _fun41957_ip = 354; continue _fun41957 }
+case 299:
+                r8['display_name_font_id'] = r2;
+                r8['display_name_effect_id'] = r2;
+                r8['display_name_colors'] = r2;
+                _fun41957_ip = 354; continue _fun41957;
+case 319:
+                r7 = r6.fontId;
+                r8['display_name_font_id'] = r7;
+                r7 = r6.effectId;
+                r8['display_name_effect_id'] = r7;
+                r6 = r6.colors;
+                r8['display_name_colors'] = r6;
+case 354:
+                if(!(r1 !== r11)) { _fun41957_ip = 397; continue _fun41957 }
+case 358:
+          
+---- @99351631
+dispatch;
+                            r16 = {'type': 'USER_PROFILE_SETTINGS_SUBMIT_FAILURE', 'guildId': null, 'errors': null};
+                            r19 = _env_r15_slot0;
+                            r16[1] = r19;
+                            r19 = _env_r15_slot13;
+                            r19 = r19.body;
+                            r16[2] = r19;
+                            r16 = r17.bind(r18)(r16);
+                            r16 = _env_r15_slot13;
+                            r2 = r7;
+                            _closure1_slot8 = r7;
+                            r15 = {'value': null, 'done': true};
+                            r15[0] = r16;
+                            return r15;
+case 549:
+                            if(!(r3 !== r5)) { _fun127514_ip = 1144; continue _fun127514 }
+case 556:
+                            if(!(r3 !== r4)) { _fun127514_ip = 1121; continue _fun127514 }
+case 563:
+                            r15 = _closure1_slot3;
+                            r15 = _env_r15_slot0;
+                            if(!(r9 != r15)) { _fun127514_ip = 1095; continue _fun127514 }
+case 578:
+                            r16 = _closure1_slot3;
+                            r15 = _closure1_slot4;
+                            r17 = _env_r15_slot1;
+                            r15 = _env_r15_slot2;
+                            r15 = r15[r2];
+                            r18 = r17.bind(r12)(r15);
+                            r17 = r18.dispatch;
+                            r15 = {'type': 'USER_PROFILE_SETTINGS_SUBMIT', 'guildId': null};
+                            r19 = _env_r16_slot0;
+                            r15[1] = r19;
+                            r15 = r17.bind(r18)(r15);
+                            r15 = {'nick': null, 'avatar': null, 'avatar_description': null, 'avatar_id': null, 'avatar_decoration_sku_id': null, 'collectibles': null, 'display_name_font_id': null, 'display_name_effect_id': null, 'display_name_colors': null};
+                            r17 = _env_r16_slot1;
+                            r15[0] = r17;
+                            r17 = _env_r16_slot2;
+                            r15[1] = r17;
+                            r17 = _env_r16_slot3;
+                            r15[2] = r17;
+                            r17 = _env_r16_slot4;
+                            r15[3] = r17;
+                            r17 = _env_r16_slot5;
+                            r16 = undefined;
+                            if(!(r12 !== r17)) { _fun127514_ip = 721; continue _fun127514 }
+case 683:
+                            r17 = _closure1_slot3;
+                            r18 = _env_r17_slot5;
+                            r19 = r18 == r9;
+                            r17 = undefined;
+                            if(r19) { _fun127514_ip = 705; continue _fun127514 }
+case 700:
+                            r17 = r18.skuId;
+case 705:
+                            var _closure1_slot2 = r17;
+                            if(!(r17 == r9)) { _fun127514_ip = 717; continue _fun127514 }
+case 713:
+                            _closure1_slot2 = r9;
+case 717:
+                            r16 = _closure1_slot2;
+case 721:
+                            r19 = _closure1_slot3;
+                            r15[4] = r16;
+                            r17 = _env_r19_slot6;
+                            r16 = undefined;
+                            if(!(r12 !== r17)) { _fun127514_ip = 784; continue _fun127514 }
+case 739:
+                            r17 = _env_r19_slot6;
+                            r18 = null;
+                            if(!(r9 !== r17)) { _fun127514_ip = 771; continue _fun127514 }
+case 749:
+                            r17 = {'sku_id': null};
+                            r19 = _env_r19_slot6;
+                            r19 = r19.skuId;
+                            r17[0] = r19;
+                            r18 = r17;
+case 771:
+                            r17 = {'nameplate': null};
+                            r17[0] = r18;
+                            r16 = r17;
+case 784:
+  
+---- @171545254
+       r27 = r30.bind(r31)(r27);
+                            r27 = r27.length;
+                            r29 = r22 === r27;
+case 3610:
+                            if(!r29) { _fun132065_ip = 3646; continue _fun132065 }
+case 3613:
+                            r27 = _closure2_slot8;
+                            r31 = r15.Object;
+                            r30 = r31.keys;
+                            r27 = _closure1_slot4;
+                            r27 = r30.bind(r31)(r27);
+                            r27 = r27.length;
+                            r29 = r22 === r27;
+case 3646:
+                            if(!r29) { _fun132065_ip = 3667; continue _fun132065 }
+case 3649:
+                            r27 = _closure2_slot8;
+                            r27 = _closure1_slot1;
+                            r27 = r27.pendingLegacyUsernameDisabled;
+                            r29 = r21 === r27;
+case 3667:
+                            r27 = _closure2_slot8;
+                            var _closure1_slot14 = r29;
+                            r27 = _closure1_slot14;
+                            if(!r27) { _fun132065_ip = 3727; continue _fun132065 }
+case 3682:
+                            r27 = _closure2_slot9;
+                            r29 = _closure1_slot1;
+                            r27 = _closure1_slot2;
+                            r27 = r27[r23];
+                            r30 = r29.bind(r21)(r27);
+                            r29 = r30.dispatch;
+                            r27 = {'type': 'USER_PROFILE_SETTINGS_SUBMIT'};
+                            r27 = r29.bind(r30)(r27);
+case 3727:
+                            r31 = _closure2_slot8;
+                            r27 = _closure2_slot9;
+                            r29 = _closure1_slot0;
+                            r27 = _closure1_slot2;
+                            r27 = r27[r24];
+                            r30 = r29.bind(r21)(r27);
+                            r29 = r30.updateBadgeSettings;
+                            r27 = {'displayOrder': null, 'hiddenBadges': null};
+                            r32 = _env_r31_slot1;
+                            r32 = r32.pendingBadgeDisplayOrder;
+                            r27[0] = r32;
+                            r31 = _env_r31_slot1;
+                            r31 = r31.pendingBadgeHiddenBadges;
+                            r27[1] = r31;
+                            r29 = r29.bind(r30)(r27);
+                            _closure2_slot12 = r16;
+                            r2 = r5;
+                            _closure2_slot13 = r5;
+                            r27 = {'value': null, 'done': false};
+                            r27[0] = r29;
+                            return r27;
+case 3834:
+                            r27 = _closure2_slot8;
+                            r29 = _closure2_slot9;
+                            r30 = _closure1_slot3;
+                            r30 = r30.bannerOriginalMd5;
+                            var _closure1_slot10 = r30;
+                            r32 = _closure1_slot4;
+                            r31 = _closure1_slot3;
+                            r30 = _closure1_slot3;
+                            r30 = r32.bind(r21)(r31, r30);
+                            var _closure1_slot11 = r30;
+                            r30 = _closure1_slot0;
+                            r29 = _closure1_slot2;
+                            r29 = r29[r22];
+                            r31 = r30.bind(r21)(r29);
+                            r30 = r31.saveProfileChanges;
+                            r29 = _closure1_slot11;
+                            r27 = _closure1_slot10;
+                            r29 = r30.bind(r31)(r29, r21, r27);
+                            _closure2_slot12 = r7;
+                            r2 = r5;
+                            _closure2_slot13 = r5;
+                            r27 = {'value': null, 'done': false};
+                            r27[0] = r29;
+                            return r27;
+case 3947:
+                            r27 = _clos
