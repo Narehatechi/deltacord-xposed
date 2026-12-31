@@ -20,14 +20,21 @@ import java.lang.ref.WeakReference
  * `deltacord.files.pick(mimeType, folder)` (async): opens Android's file picker, copies the
  * chosen file into Discord's files (`files/<folder>/`), and returns `{ path, name, size }`,
  * or null if nothing was picked. Used to import sounds without needing a link.
+ *
+ * `deltacord.files.save(path, name, mimeType)` (async): opens Android's "save as" screen and
+ * copies one of Deltacord's own files there. Returns whether it was saved. Used to export profiles.
  */
 private const val REQUEST_CODE = 0x0DE17A
+private const val SAVE_REQUEST_CODE = 0x0DE17B
 
 @Volatile
 private var currentActivity: WeakReference<Activity>? = null
 
 @Volatile
 private var pending: CompletableDeferred<Uri?>? = null
+
+@Volatile
+private var pendingSave: CompletableDeferred<Uri?>? = null
 
 val nativeFilePicker by tweak {
     // The screen that's showing, to open the picker from.
@@ -38,14 +45,54 @@ val nativeFilePicker by tweak {
     // The picker's answer comes back to that screen; take ours before Discord sees it.
     XposedBridge.hookAllMethods(Activity::class.java, "dispatchActivityResult", methodHook {
         before {
-            if (args.size < 4 || args[1] != REQUEST_CODE) return@before
+            if (args.size < 4 || (args[1] != REQUEST_CODE && args[1] != SAVE_REQUEST_CODE)) return@before
             val ok = args[2] == Activity.RESULT_OK
             val data = args[3] as? Intent
-            pending?.complete(if (ok) data?.data else null)
-            pending = null
+            val uri = if (ok) data?.data else null
+            if (args[1] == SAVE_REQUEST_CODE) {
+                pendingSave?.complete(uri)
+                pendingSave = null
+            } else {
+                pending?.complete(uri)
+                pending = null
+            }
             result = null
         }
     }.build())
+
+    registerNativeAsyncMethod("deltacord.files.save") { args ->
+        val argv = args.asDelegate()
+        val path by argv.string("")
+        val name by argv.string("deltacord-file")
+        val mimeType by argv.string("application/octet-stream")
+        val activity = currentActivity?.get() ?: throw Error("Open Discord first")
+
+        // Only files Deltacord made itself, never the rest of Discord's data.
+        val folder = File(activity.filesDir, "pyoncord").canonicalFile
+        val source = File(path).canonicalFile
+        if (!source.startsWith(folder) || !source.isFile) throw Error("That file can't be exported")
+
+        pendingSave?.complete(null)
+        val answer = CompletableDeferred<Uri?>()
+        pendingSave = answer
+        Handler(Looper.getMainLooper()).post {
+            try {
+                val intent = Intent(Intent.ACTION_CREATE_DOCUMENT)
+                    .addCategory(Intent.CATEGORY_OPENABLE)
+                    .setType(mimeType)
+                    .putExtra(Intent.EXTRA_TITLE, name)
+                activity.startActivityForResult(intent, SAVE_REQUEST_CODE)
+            } catch (e: Throwable) {
+                answer.completeExceptionally(Error("Couldn't open the save screen: ${e.message}"))
+            }
+        }
+
+        val uri = answer.await() ?: return@registerNativeAsyncMethod false
+        activity.contentResolver.openOutputStream(uri, "wt")?.use { output ->
+            source.inputStream().use { it.copyTo(output) }
+        } ?: throw Error("Couldn't write that file")
+        true
+    }
 
     registerNativeAsyncMethod("deltacord.files.pick") { args ->
         val argv = args.asDelegate()
