@@ -12,9 +12,8 @@ with open(f"{out}/dock.txt", "w") as f:
             last = at; n += 1
             if n > most: break
             f.write(f"\n---- @{at}\n" + src[max(0, at - before): at + after])
-    f.write(src[99351939 + 1000: 99351939 + 6500])
-    show("profile body", r"\{[^{}\n]*'pronouns': null[^{}\n]*\}", 900, 3500, 8)
-    show("theme_colors", r"\['theme_colors'\]", 700, 500, 4)
-    show("profile_effect", r"'profile_effect\w*'", 300, 300, 8)
-    show("collectibles write", r"\['collectibles'\] = |'collectibles': null", 500, 500, 6)
-    show("USER_PROFILE route", r"'/users/@me/profile'|/profile/@me", 200, 200, 4)
+    at = src.index("r4['theme_colors'] = r6;")
+    f.write(src[at - 2500: at + 5500])
+    for m in list(re.finditer(r"Original name: (getEffectIdFromSku|\w*ProfileEffect\w*(Payload|Body|Request|Write)\w*)", src))[:4]:
+        f.write("\n\n====\n" + src[m.start(): m.start() + 1500])
+    show("saveProfileChanges generator", r"USER_PROFILE_SETTINGS_SUBMIT'", 1500, 2500, 6)
